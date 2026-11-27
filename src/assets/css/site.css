@@ -386,7 +386,8 @@ a {
 }
 
 .head {
-  padding: clamp(1.75rem, 3.4vw, 2.5rem) var(--pad) clamp(1.25rem, 2.4vw, 1.75rem);
+  padding: clamp(1.75rem, 3.4vw, 2.5rem) var(--pad)
+    clamp(1.25rem, 2.4vw, 1.75rem);
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -709,6 +710,114 @@ a {
 .fslightbox-container .fslightboxb:hover .fslightbox-svgp,
 .fslightbox-container .fslightbox-slide-btn-container:hover .fslightbox-svgp {
   fill: var(--amber);
+}
+
+.prose {
+  padding: clamp(2rem, 4vw, 3.25rem) var(--pad) clamp(2.5rem, 5vw, 4rem);
+  font-size: clamp(1.125rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.prose > * {
+  max-width: 40rem;
+}
+
+.prose > * + * {
+  margin-top: 1.25em;
+}
+
+.prose h2,
+.prose h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.prose h2 {
+  margin-top: 2em;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+}
+
+.prose h3 {
+  margin-top: 1.75em;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.75em;
+}
+
+.prose a {
+  color: var(--amber-ink);
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  color: var(--china);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+}
+
+.prose li + li {
+  margin-top: 0.375em;
+}
+
+.prose blockquote {
+  padding-left: 1.25rem;
+  border-left: 6px solid var(--china);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.prose hr {
+  max-width: none;
+  border: 0;
+  border-top: var(--rule) solid var(--ink);
+  margin: 2.5em 0;
+}
+
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
+.prose pre {
+  max-width: none;
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  background: var(--rebate);
+  color: var(--paper);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* photos: a bare image, or a <figure> with a caption */
+.prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.prose > p:has(> img:only-child),
+.prose > figure {
+  max-width: none;
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+
+.prose figcaption {
+  margin-top: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 
 @media (prefers-reduced-motion: reduce) {

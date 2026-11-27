@@ -65,11 +65,11 @@
     ],
     [
       {
-        "file": "lucy-maggie.jpg",
+        "file": "loki.jpg",
         "size": "half",
         "frame": "4A",
-        "title": "Lucy & Maggie",
-        "alt": "Two dogs touching noses in close profile, one tan and one black",
+        "title": "Loki",
+        "alt": "A photo of my cat named Loki",
         "keeper": true
       },
       {
@@ -79,6 +79,35 @@
         "title": "Derby",
         "alt": "A photo of my cat named Derby",
         "position": "55% 40%"
+      }
+    ],
+    [
+      {
+        "file": "blue-eyes-1-web.jpg",
+        "size": "wide",
+        "frame": "4",
+        "title": "Sphynx cat with blue eyes",
+        "alt": "A photo of a Sphynx cat with striking blue eyes",
+        "position": "60% 40%",
+        "keeper": true
+      },
+      {
+        "file": "Hazy9.jpg",
+        "size": "narrow",
+        "frame": "3A",
+        "title": "Hazy",
+        "alt": "A large white dog with floppy ears, looking up at the camera",
+        "position": "50% 25%"
+      }
+    ],
+    [
+      {
+        "file": "kahlua.jpg",
+        "size": "wide",
+        "frame": "1A",
+        "title": "Kahlua",
+        "alt": "A photo of a cat looking at the camera",
+        "position": "50% 40%"
       }
     ]
   ]
