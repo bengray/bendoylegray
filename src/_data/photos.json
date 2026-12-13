@@ -1,27 +1,10 @@
 {
   "categories": {
-    "dog": {
-      "label": "Dogs",
-      "one": "Dog"
-    },
-    "cat": {
-      "label": "Cats",
-      "one": "Cat"
-    },
-    "street": {
-      "label": "Street",
-      "one": "Street"
-    }
+    "dog": { "label": "Dogs", "one": "Dog" },
+    "cat": { "label": "Cats", "one": "Cat" },
+    "street": { "label": "Street", "one": "Street" }
   },
   "exhibit": [
-    {
-      "file": "skye-v2.jpg",
-      "width": 2950,
-      "height": 4806,
-      "category": "dog",
-      "title": "Skye",
-      "alt": "Close-up of a husky's face, one ice-blue eye sharp, a second dog blurred behind"
-    },
     {
       "file": "IMG_6185.jpg",
       "width": 1500,
@@ -29,6 +12,14 @@
       "category": "dog",
       "title": "Looking up",
       "alt": "A white husky seen from above, upside down, looking up at the camera with blue eyes"
+    },
+    {
+      "file": "skye-looking-up.jpg",
+      "width": 1027,
+      "height": 1500,
+      "category": "dog",
+      "title": "Skye",
+      "alt": "Close-up of a husky's face, looking up at the camera with blue eyes"
     },
     {
       "file": "two-slits.jpg",
@@ -55,14 +46,6 @@
       "alt": "A fluffy gray and white cat with blue eyes, head tilted, looking straight at the camera"
     },
     {
-      "file": "blue-eyes-1-web.jpg",
-      "width": 640,
-      "height": 410,
-      "category": "cat",
-      "title": "Sphynx cat with blue eyes",
-      "alt": "A hairless Sphynx cat with striking blue eyes, held up beside a woman in dark lipstick"
-    },
-    {
       "file": "terrier.jpg",
       "width": 1000,
       "height": 1500,
@@ -87,6 +70,14 @@
       "alt": "A black and white cat against a dark background, staring straight into the lens"
     },
     {
+      "file": "lucy-maggie.jpg",
+      "width": 640,
+      "height": 480,
+      "category": "dog",
+      "title": "Lucy & Maggie",
+      "alt": "Two dogs touching noses in close profile, one tan and one black"
+    },
+    {
       "file": "Cosmo.jpg",
       "width": 960,
       "height": 1200,
@@ -100,7 +91,7 @@
       "height": 480,
       "category": "cat",
       "title": "Loki",
-      "alt": "A photo of my cat named Loki, a tabby by the window in soft side light"
+      "alt": "A tabby cat with yellow eyes sitting by a window in soft side light"
     },
     {
       "file": "georgie.jpg",
