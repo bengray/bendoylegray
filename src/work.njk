@@ -8,45 +8,46 @@ ogDescription: "Walk-up sessions with no sitting fee, and private sessions from 
 navKey: work
 barLabel: Work with me
 ---
-      <header class="work-head">
-        <h1 class="cell">Work<br />with me</h1>
-        <div class="work-head__body cell">
-          <p class="standfirst">
+      <section class="intro wrap" aria-labelledby="work-h">
+        <h1 id="work-h">Work with me</h1>
+        <div class="intro__aside">
+          <p>
             I photograph other people’s dogs around DuPage County. Outdoors,
             high contrast, and nothing posed that doesn’t have to be. You get
             the dog you actually live with, not the one from the brochure.
           </p>
-          <a class="go go--inline" href="#sessions"
-            ><span>Book a session</span><span aria-hidden="true">&darr;</span></a
-          >
+          <a class="pill" href="#sessions">Book a session &darr;</a>
         </div>
-      </header>
+      </section>
 
       <!-- ===================== next walk-up ===================== -->
-      <a class="band band--notice" href="https://instagram.com/ben.atlarge" target="_blank" rel="noopener">
-        <span class="band__what"
-          >Next walk-up: dates go up on Instagram first</span
-        >
-        <span class="label">&commat;ben.atlarge &nearr;</span>
-      </a>
+      <div class="wrap">
+        <div class="rows">
+          <a class="row row--slim" href="{{ site.instagram }}" target="_blank" rel="noopener">
+            <span class="row__name">Next walk-up: dates go up on Instagram first</span>
+            <span class="row__meta">&commat;ben.atlarge</span>
+            <span class="row__arrow" aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
+      </div>
 
       <!-- ===================== walk-up sessions ===================== -->
-      <section class="block" aria-labelledby="how-h">
-        <div class="head cell">
+      <section class="section wrap" aria-labelledby="how-h">
+        <div class="section__head">
           <h2 id="how-h">Walk-up sessions</h2>
-          <p>No sitting fee &middot; No appointment</p>
+          <p class="label">No sitting fee &middot; No appointment</p>
         </div>
-        <ol class="trio">
-          <li class="step cell">
-            <span class="step__n" aria-hidden="true">01</span>
+        <ol class="steps">
+          <li class="step">
+            <span class="label" aria-hidden="true">01</span>
             <h3>Walk up</h3>
             <p>
               Find me at a pop-up session. No sitting fee, no appointment. Just
               you, your dog, and a few minutes.
             </p>
           </li>
-          <li class="step cell">
-            <span class="step__n" aria-hidden="true">02</span>
+          <li class="step">
+            <span class="label" aria-hidden="true">02</span>
             <h3>See your proofs</h3>
             <p>
               Every keeper from your session lands in a private online gallery,
@@ -54,8 +55,8 @@ barLabel: Work with me
               <a href="/">What they look like &rarr;</a>
             </p>
           </li>
-          <li class="step cell">
-            <span class="step__n" aria-hidden="true">03</span>
+          <li class="step">
+            <span class="label" aria-hidden="true">03</span>
             <h3>Keep the keepers</h3>
             <p>
               Buy prints or full-resolution downloads of the ones you love, and
@@ -66,13 +67,13 @@ barLabel: Work with me
       </section>
 
       <!-- ===================== private sessions ===================== -->
-      <section class="block" id="sessions" aria-labelledby="sessions-h">
-        <div class="head cell">
+      <section class="section wrap" id="sessions" aria-labelledby="sessions-h">
+        <div class="section__head">
           <h2 id="sessions-h">Private sessions</h2>
-          <p>Three ways in &middot; One way out: the prints you keep</p>
+          <p class="label">Three ways in &middot; One way out: the prints you keep</p>
         </div>
-        <div class="trio">
-          <article class="rate cell">
+        <div class="rates">
+          <article class="rate">
             <h3 class="rate__kind">The Short One</h3>
             <p class="rate__price">$175</p>
             <dl class="spec">
@@ -90,14 +91,10 @@ barLabel: Work with me
               </div>
             </dl>
             <p class="rate__blurb">Enough for a pet with a short attention span, which is most of them.</p>
-            <a
-              class="rate__go"
-              href="mailto:ben@bendoylegray.com?subject=Private%20session%20(The%20Short%20One)"
-              ><span>Book by email</span><span aria-hidden="true">&rarr;</span></a
-            >
+            <a class="pill" href="mailto:ben@bendoylegray.com?subject=Private%20session%20(The%20Short%20One)">Book by email &rarr;</a>
           </article>
 
-          <article class="rate cell">
+          <article class="rate">
             <h3 class="rate__kind">The Long One</h3>
             <p class="rate__price">$350</p>
             <dl class="spec">
@@ -115,11 +112,7 @@ barLabel: Work with me
               </div>
             </dl>
             <p class="rate__blurb">Room to let the pet get bored of me first. That's when the good frames happen.</p>
-            <a
-              class="rate__go"
-              href="mailto:ben@bendoylegray.com?subject=Private%20session%20(The%20Long%20One)"
-              ><span>Book by email</span><span aria-hidden="true">&rarr;</span></a
-            >
+            <a class="pill" href="mailto:ben@bendoylegray.com?subject=Private%20session%20(The%20Long%20One)">Book by email &rarr;</a>
           </article>
 
           <article class="rate rate--last">
@@ -140,11 +133,7 @@ barLabel: Work with me
               </div>
             </dl>
             <p class="rate__blurb">For pets who are running out of time. Booked on short notice. I will move things to accommodate you.</p>
-            <a
-              class="rate__go"
-              href="mailto:ben@bendoylegray.com?subject=Private%20session%20(The%20Last%20One)"
-              ><span>Book by email</span><span aria-hidden="true">&rarr;</span></a
-            >
+            <a class="pill" href="mailto:ben@bendoylegray.com?subject=Private%20session%20(The%20Last%20One)">Book by email &rarr;</a>
           </article>
         </div>
       </section>

@@ -25,19 +25,22 @@ LAYOUT
     blog/feed.njk               Atom feed                  -> /blog/feed.xml
     sitemap.njk                 sitemap.xml, posts added on their own
 
-    _data/photos.json           the front page photos: the hero, then
-                                the grid, row by row
+    _data/photos.json           the front page photos: the exhibit
+                                strip, in order
     _data/site.json             name, URL, email, Instagram, Substack
     _includes/layouts/base.njk  <head>, top bar, footer: every built page
     _includes/layouts/post.njk  a blog post
-    _includes/partials/         the top bar, the footer, one photo frame
-    assets/css/site.css         front page, Work with me, blog: palette,
-                                the ruled grid, everything
+    _includes/partials/         the top bar, the footer (shot.njk is
+                                retired)
+    assets/css/site.css         front page, Work with me, blog: colours,
+                                type, the strip, rows, everything
     assets/css/blog.css         blog index and posts only
     assets/css/styles.css       older pages only
     assets/css/proofs.css,
       home.css, js/proofs.js    retired
-    assets/js/main.js           wordmark, footer year
+    assets/js/main.js           footer year (and the old wordmark)
+    assets/js/exhibit.js        front page: filters, Exhibit/Index
+                                switch, the strip's arrows
     assets/js/vendor/           third-party (fslightbox)
     photos/                     the photographs
     prints/                     portfolio screenshots for the-work
@@ -49,31 +52,34 @@ LAYOUT
 
 CHANGING THINGS
 ---------------
-Colours, rule weight, padding -> :root at the top of src/assets/css/site.css
+Colours, fonts, spacing,      -> :root at the top of src/assets/css/site.css
+strip height
 Copy, prices                  -> src/work.njk or src/index.njk directly
 Links in the bar and footer   -> src/_includes/partials/
 Email, Instagram, Substack    -> src/_data/site.json
 
 FRONT PAGE PHOTOS
 -----------------
-All in src/_data/photos.json. Drop the file in src/photos/ first.
+All in src/_data/photos.json, under "exhibit". Drop the file in
+src/photos/ first. The order in the list is the order in the strip
+(and in the Index view), so put the strongest frame first.
 
-The hero is one photo, picked by hand: change "hero". Portrait
-photos work best. If a head gets cropped, change "position"
-(first number moves left/right, second up/down).
-
-The grid is "rows": a list of rows, each a list of frames. A frame's
-"size" says how much of the row it takes. Pair them up:
-  "wide" + "narrow",  "five" + "seven",  or two "half"
-Each frame:
+Each photo:
   "file"      the file name in src/photos/
-  "frame"     the frame number on its edge, e.g. "3A"
-  "title"     the title on its edge
+  "width"     its size in pixels; the strip uses these to size the
+  "height"      frame before the photo loads. To find them on a Mac:
+                sips -g pixelWidth -g pixelHeight src/photos/x.jpg
+  "category"  one of the keys in "categories": dog, cat, street
+  "title"     the caption
   "alt"       what's in the photo, for screen readers
-  "position"  optional, nudges the crop
-  "keeper"    optional, true marks a keeper (adds the star)
-Rows stack on their own on a phone. Clicking a frame opens the whole
-uncropped photo.
+
+"categories" makes the filter buttons above the strip. Add one (say
+"horse": { "label": "Horses", "one": "Horse" }) and a button appears.
+A category with no photos still gets a button, so only add it once
+there's something in it.
+
+The strip shows photos 560px tall on a desktop, so anything under
+about 1200px on its long side will look soft on a sharp screen.
 
 WRITING A POST
 --------------

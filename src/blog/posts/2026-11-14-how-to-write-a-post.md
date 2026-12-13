@@ -25,7 +25,7 @@ For a caption, use a figure:
   <figcaption>&#9656; 4 &middot; Attention</figcaption>
 </figure>
 
-> A pull quote or an aside sits behind a red rule.
+> A pull quote sits large, between two rules.
 
 ---
 

@@ -7,35 +7,29 @@ navKey: blog
 barLabel: Blog
 css: ["/assets/css/blog.css"]
 ---
-      <header class="work-head">
-        <h1 class="cell">Blog</h1>
-        <div class="work-head__body cell">
-          <p class="standfirst">
-            The dogs, the sessions, and the frames behind them.
-          </p>
-          <a class="go go--inline" href="/blog/feed.xml"
-            ><span>Follow by RSS</span><span aria-hidden="true">&nearr;</span></a
-          >
+      <section class="intro wrap" aria-labelledby="blog-h">
+        <h1 id="blog-h">Blog</h1>
+        <div class="intro__aside">
+          <p>The dogs, the sessions, and the frames behind them.</p>
+          <a class="pill" href="/blog/feed.xml">Follow by RSS &nearr;</a>
         </div>
-      </header>
+      </section>
 
-      <section class="block" aria-label="Posts">
+      <section class="section wrap" aria-label="Posts">
         {%- if collections.posts.length %}
-        <ol class="entries">
+        <ol class="rows">
           {%- for post in collections.posts %}
           <li>
-            <a class="entry cell" href="{{ post.url }}">
-              <span class="entry__num">&#9656; {{ collections.posts.length - loop.index0 }}</span>
-              <time class="entry__date" datetime="{{ post.date | shortDate }}">{{ post.date | readableDate }}</time>
-              <h2 class="entry__title">{{ post.data.title }}</h2>
-              {%- if post.data.description %}
-              <p class="entry__blurb">{{ post.data.description }}</p>
-              {%- endif %}
+            <a class="row entry" href="{{ post.url }}">
+              <time class="row__meta" datetime="{{ post.date | shortDate }}">{{ post.date | readableDate }}</time>
+              <span class="row__name">{{ post.data.title }}</span>
+              <span class="entry__blurb">{{ post.data.description }}</span>
+              <span class="row__arrow" aria-hidden="true">&rarr;</span>
             </a>
           </li>
           {%- endfor %}
         </ol>
         {%- else %}
-        <p class="entries__none cell label">Nothing on the roll yet.</p>
+        <p class="label">Nothing on the roll yet.</p>
         {%- endif %}
       </section>

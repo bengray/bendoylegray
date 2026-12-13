@@ -9,32 +9,34 @@ css: ["/assets/css/blog.css"]
     optionally date (otherwise taken from the file name). -#}
 {%- set newer = collections.posts | getPreviousCollectionItem -%}
 {%- set older = collections.posts | getNextCollectionItem -%}
-      <header class="post-head">
-        <h1 class="post-head__title cell">{{ title }}</h1>
-        <div class="post-head__meta cell">
+      <header class="intro wrap">
+        <h1>{{ title }}</h1>
+        <div class="intro__aside">
           <time class="label" datetime="{{ page.date | shortDate }}">{{ page.date | readableDate }}</time>
           {%- if description %}
-          <p class="standfirst">{{ description }}</p>
+          <p>{{ description }}</p>
           {%- endif %}
         </div>
       </header>
 
-      <article class="prose cell">
-        {{ content | safe }}
-      </article>
+      <div class="wrap">
+        <article class="prose">
+          {{ content | safe }}
+        </article>
+      </div>
 
-      <nav class="post-nav" aria-label="More posts">
+      <nav class="wrap post-nav" aria-label="More posts">
         {%- if older %}
-        <a class="post-nav__link cell" href="{{ older.url }}">
+        <a class="post-nav__link" href="{{ older.url }}">
           <span class="label">&larr; Older</span>
           <span class="post-nav__title">{{ older.data.title }}</span>
         </a>
         {%- endif %}
-        <a class="post-nav__link post-nav__all cell" href="/blog/">
+        <a class="post-nav__link post-nav__all" href="/blog/">
           <span class="label">All posts</span>
         </a>
         {%- if newer %}
-        <a class="post-nav__link cell" href="{{ newer.url }}">
+        <a class="post-nav__link" href="{{ newer.url }}">
           <span class="label">Newer &rarr;</span>
           <span class="post-nav__title">{{ newer.data.title }}</span>
         </a>

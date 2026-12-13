@@ -1,114 +1,162 @@
 {
-  "hero": {
-    "file": "skye-v2.jpg",
-    "frame": "1",
-    "title": "Skye",
-    "alt": "A photo of a husky with blue eyes",
-    "position": "50% 28%"
+  "categories": {
+    "dog": {
+      "label": "Dogs",
+      "one": "Dog"
+    },
+    "cat": {
+      "label": "Cats",
+      "one": "Cat"
+    },
+    "street": {
+      "label": "Street",
+      "one": "Street"
+    }
   },
-  "rows": [
-    [
-      {
-        "file": "IMG_6185.jpg",
-        "size": "wide",
-        "frame": "1A",
-        "title": "Looking up",
-        "alt": "A photo of a dog looking up at the camera",
-        "position": "50% 40%"
-      },
-      {
-        "file": "Cosmo.jpg",
-        "size": "narrow",
-        "frame": "2",
-        "title": "Cosmo",
-        "alt": "A close-up of a dog with striking blue eyes",
-        "position": "50% 30%"
-      }
-    ],
-    [
-      {
-        "file": "two-slits.jpg",
-        "size": "five",
-        "frame": "2A",
-        "title": "Two slits",
-        "alt": "Black and white: half of a tabby cat's face seen through a narrow bright gap, one eye sharp",
-        "position": "60% 50%",
-        "keeper": true
-      },
-      {
-        "file": "good-girl.jpg",
-        "size": "seven",
-        "frame": "3",
-        "title": "Good girl",
-        "alt": "A photo of a pitbull dog with a happy expression",
-        "position": "50% 35%"
-      }
-    ],
-    [
-      {
-        "file": "terrier.jpg",
-        "size": "narrow",
-        "frame": "3A",
-        "title": "Terrier",
-        "alt": "A small white dog with floppy ears, looking up at the camera",
-        "position": "50% 25%"
-      },
-      {
-        "file": "attention.jpg",
-        "size": "wide",
-        "frame": "4",
-        "title": "Attention",
-        "alt": "A dog looking directly off camera with an attentive expression",
-        "position": "60% 40%",
-        "keeper": true
-      }
-    ],
-    [
-      {
-        "file": "loki.jpg",
-        "size": "half",
-        "frame": "4A",
-        "title": "Loki",
-        "alt": "A photo of my cat named Loki",
-        "keeper": true
-      },
-      {
-        "file": "Derby.jpg",
-        "size": "half",
-        "frame": "5",
-        "title": "Derby",
-        "alt": "A photo of my cat named Derby",
-        "position": "55% 40%"
-      }
-    ],
-    [
-      {
-        "file": "blue-eyes-1-web.jpg",
-        "size": "wide",
-        "frame": "4",
-        "title": "Sphynx cat with blue eyes",
-        "alt": "A photo of a Sphynx cat with striking blue eyes",
-        "position": "60% 40%",
-        "keeper": true
-      },
-      {
-        "file": "Hazy9.jpg",
-        "size": "narrow",
-        "frame": "3A",
-        "title": "Hazy",
-        "alt": "A large white dog with floppy ears, looking up at the camera",
-        "position": "50% 25%"
-      }
-    ],
-    [
-      {
-        "file": "kahlua.jpg",
-        "size": "wide",
-        "frame": "1A",
-        "title": "Kahlua",
-        "alt": "A photo of a cat looking at the camera",
-        "position": "50% 40%"
-      }
-    ]
+  "exhibit": [
+    {
+      "file": "skye-v2.jpg",
+      "width": 2950,
+      "height": 4806,
+      "category": "dog",
+      "title": "Skye",
+      "alt": "Close-up of a husky's face, one ice-blue eye sharp, a second dog blurred behind"
+    },
+    {
+      "file": "IMG_6185.jpg",
+      "width": 1500,
+      "height": 1000,
+      "category": "dog",
+      "title": "Looking up",
+      "alt": "A white husky seen from above, upside down, looking up at the camera with blue eyes"
+    },
+    {
+      "file": "two-slits.jpg",
+      "width": 1002,
+      "height": 606,
+      "category": "cat",
+      "title": "Two slits",
+      "alt": "Black and white: half of a tabby cat's face seen through a narrow bright gap, one eye sharp"
+    },
+    {
+      "file": "good-girl.jpg",
+      "width": 1200,
+      "height": 796,
+      "category": "dog",
+      "title": "Good girl",
+      "alt": "A pit bull in profile wearing a vest patch that reads certified good girl"
+    },
+    {
+      "file": "Derby.jpg",
+      "width": 1500,
+      "height": 1362,
+      "category": "cat",
+      "title": "Derby",
+      "alt": "A fluffy gray and white cat with blue eyes, head tilted, looking straight at the camera"
+    },
+    {
+      "file": "blue-eyes-1-web.jpg",
+      "width": 640,
+      "height": 410,
+      "category": "cat",
+      "title": "Sphynx cat with blue eyes",
+      "alt": "A hairless Sphynx cat with striking blue eyes, held up beside a woman in dark lipstick"
+    },
+    {
+      "file": "terrier.jpg",
+      "width": 1000,
+      "height": 1500,
+      "category": "dog",
+      "title": "Terrier",
+      "alt": "A small scruffy white dog with wild ears, mouth open, standing in grass"
+    },
+    {
+      "file": "attention.jpg",
+      "width": 1600,
+      "height": 975,
+      "category": "dog",
+      "title": "Attention",
+      "alt": "A black and white dog licking its nose, eyes fixed on something off camera"
+    },
+    {
+      "file": "kahlua.jpg",
+      "width": 1148,
+      "height": 1500,
+      "category": "cat",
+      "title": "Kahlua",
+      "alt": "A black and white cat against a dark background, staring straight into the lens"
+    },
+    {
+      "file": "Cosmo.jpg",
+      "width": 960,
+      "height": 1200,
+      "category": "dog",
+      "title": "Cosmo",
+      "alt": "A red and white husky with blue eyes, mouth open in a grin"
+    },
+    {
+      "file": "loki.jpg",
+      "width": 662,
+      "height": 480,
+      "category": "cat",
+      "title": "Loki",
+      "alt": "A photo of my cat named Loki, a tabby by the window in soft side light"
+    },
+    {
+      "file": "georgie.jpg",
+      "width": 860,
+      "height": 872,
+      "category": "dog",
+      "title": "Georgie",
+      "alt": "A tricolor terrier in a green collar lying in warm light, ears perked"
+    },
+    {
+      "file": "exit.jpg",
+      "width": 644,
+      "height": 866,
+      "category": "street",
+      "title": "Exit",
+      "alt": "A glowing red EXIT sign over a dark hallway, cobwebs in the corner"
+    },
+    {
+      "file": "chihuahua-resize.jpg",
+      "width": 829,
+      "height": 1200,
+      "category": "dog",
+      "title": "Bandana",
+      "alt": "A small long-haired chihuahua in a red bandana trotting through grass"
+    },
+    {
+      "file": "aphie.jpg",
+      "width": 640,
+      "height": 480,
+      "category": "cat",
+      "title": "Aphie",
+      "alt": "A long-haired tabby cat with pale green eyes against a black background"
+    },
+    {
+      "file": "bruiser.jpg",
+      "width": 1200,
+      "height": 816,
+      "category": "dog",
+      "title": "Bruiser",
+      "alt": "A tan dog with big ears and a chain collar, looking straight at the camera"
+    },
+    {
+      "file": "bicycle.jpg",
+      "width": 640,
+      "height": 480,
+      "category": "street",
+      "title": "Bicycle",
+      "alt": "An old bicycle leaning against a brick wall under a barred window"
+    },
+    {
+      "file": "Hazy9.jpg",
+      "width": 1001,
+      "height": 1500,
+      "category": "dog",
+      "title": "Hazy",
+      "alt": "A white dog with a dark patch over one eye, tongue out, in autumn light"
+    }
   ]
 }

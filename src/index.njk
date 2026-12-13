@@ -1,110 +1,132 @@
 ---
 layout: layouts/base.njk
 permalink: /index.html
-title: "Ben Doyle Gray Photography: dog photographer in DuPage County, IL"
-description: "Ben Doyle Gray photographs dogs around DuPage County, Illinois. Walk-up sessions with no sitting fee, private sessions, and prints of the keepers."
+title: "Ben Doyle Gray Photography: animal photographer in DuPage County, IL"
+description: "Ben Doyle Gray photographs dogs, cats and other animals around DuPage County, Illinois. Walk-up sessions with no sitting fee, private sessions, and prints of the keepers."
 canonical: https://bendoylegray.com
 ogTitle: Ben Doyle Gray Photography
-ogDescription: "Dog photography around DuPage County. Not the breed standard; the dog in front of me."
+ogDescription: "Animal photography around DuPage County. Not the breed standard; the animal in front of me."
 ogImageAlt: "The name Ben Doyle Gray set in three stacked lines beside a strip of film negative."
 navKey: photos
-barLabel: DuPage County, Illinois
+barLabel: Animal portraits · DuPage County, IL
 lightbox: true
+statement: "Every animal has a whole personality. Most pet photos sand it off. I’d rather catch the zoomies, the side-eye, and the ear that never stands up right."
 ---
-{%- from "partials/shot.njk" import shot -%}
-{%- set hero = photos.hero -%}
-      <!-- ===================== name + hero ===================== -->
-      <header class="hero">
-        <div class="hero__lead cell">
-          <h1 class="sr-only">Ben Doyle Gray Photography</h1>
-          <div class="wordmark" aria-hidden="true">
+{%- set cats = photos.categories -%}
+{%- set count = photos.exhibit | length -%}
+      <!-- ===================== intro ===================== -->
+      <section class="intro wrap" aria-labelledby="intro-h">
+        <h1 id="intro-h">Animals photographed for their life and spirit, not the breed standard.</h1>
+        <div class="intro__aside">
+          <p>
+            Dogs, cats and the odd stranger around DuPage County. Shot
+            outdoors, edited with real contrast.
+          </p>
+          <p class="label">Scroll sideways through the work &darr;</p>
+        </div>
+      </section>
 
-            <svg id="wm" viewBox="0 0 300 274" data-height="274">
-              <text x="0" y="76">BEN</text>
-              <text x="0" y="154">DOYLE</text>
-              <text x="0" y="233">GRAY</text>
-              <text class="wordmark__sub" x="0" y="270">PHOTOGRAPHY</text>
-            </svg>
+      <!-- ===================== the exhibit =====================
+           The photos come from "exhibit" in src/_data/photos.json.
+           See the README for how to add, swap or reorder them. -->
+      <section id="work" aria-labelledby="work-h" data-exhibit>
+        <h2 id="work-h" class="sr-only">Photographs</h2>
+
+        <div class="wrap">
+          <div class="controls" data-js hidden>
+            <div class="filters" role="group" aria-label="Show">
+              <button type="button" aria-pressed="true" data-filter="all">All</button>
+              {%- for key, cat in cats %}
+              <button type="button" aria-pressed="false" data-filter="{{ key }}">{{ cat.label }}</button>
+              {%- endfor %}
+            </div>
+            <div class="controls__right">
+              <span class="label" data-count aria-live="polite">{{ count }} / {{ count }}</span>
+              <div class="toggle" role="group" aria-label="Layout">
+                <button type="button" aria-pressed="true" data-view="strip">Exhibit</button>
+                <button type="button" aria-pressed="false" data-view="index">Index</button>
+              </div>
+            </div>
           </div>
-          <a class="go" href="/work"
-            ><span>Work with me</span><span aria-hidden="true">&rarr;</span></a
-          >
         </div>
 
-        <!-- THE HERO PHOTO comes from "hero" in src/_data/photos.json. -->
-        <a
-          class="shot shot--hero"
-          href="/photos/{{ hero.file }}"
-          data-fslightbox="photos"
-          data-alt="{{ hero.alt }}"
-          style="--i: 0"
-          >
-          <img
-            src="/photos/{{ hero.file }}"
-            alt="{{ hero.alt }}"
-            fetchpriority="high"
-            decoding="async"{% if hero.position %} style="object-position: {{ hero.position }}"{% endif %}
-          />
-          <span class="shot__edge" aria-hidden="true"
-            ><span class="shot__num">&#9656; {{ hero.frame }}</span
-            ><span class="shot__title">{{ hero.title }}</span></span
-          >
-        </a>
-      </header>
-
-      <!-- ===================== the photographs =====================
-           The grid comes from "rows" in src/_data/photos.json. See the
-           README for how to add, swap or reorder frames. -->
-      <main class="photos" aria-label="Photographs">
-        {%- for row in photos.rows | numberShots %}
-        <div class="photos__row">
-          {%- for p in row %}
-          {{ shot(p, "shot--" + p.size) }}
-          {%- endfor %}
+        <div data-panel="strip">
+          <div class="strip" data-strip tabindex="0" role="region" aria-label="Photographs, scrolls sideways">
+            {%- for p in photos.exhibit %}
+            <figure class="frame" data-cat="{{ p.category }}" style="--w: {{ p.width }}; --h: {{ p.height }}">
+              <a href="/photos/{{ p.file }}" data-fslightbox="strip" aria-label="{{ p.title }}, open full size">
+                <img
+                  src="/photos/{{ p.file }}"
+                  width="{{ p.width }}"
+                  height="{{ p.height }}"
+                  alt="{{ p.alt }}"
+                  {% if loop.index <= 3 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <span><span class="frame__num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span> {{ p.title }}</span>
+                <span>{{ cats[p.category].one }}</span>
+              </figcaption>
+            </figure>
+            {%- endfor %}
+          </div>
+          <div class="wrap strip-foot">
+            <p class="label">Scroll, swipe or use the arrows &rarr;</p>
+            <div class="strip-nav" data-js hidden>
+              <button type="button" data-step="-1" aria-label="Previous photo">&larr;</button>
+              <button type="button" data-step="1" aria-label="Next photo">&rarr;</button>
+            </div>
+          </div>
         </div>
-        {%- endfor %}
-      </main>
 
-      <a class="band" href="/work">
-        <span class="band__what">Work with me</span>
-        <span class="label">Sessions and prints &rarr;</span>
-      </a>
-
-      <!-- ===================== elsewhere ===================== -->
-      <section class="block" aria-labelledby="else-h">
-        <div class="head cell">
-          <h2 id="else-h">Elsewhere</h2>
-          <p>Follow &middot; read &middot; write back</p>
+        <div class="wrap" data-panel="index" hidden>
+          <div class="index">
+            {%- for p in photos.exhibit %}
+            <figure class="thumb" data-cat="{{ p.category }}">
+              <a href="/photos/{{ p.file }}" data-fslightbox="index" aria-label="{{ p.title }}, open full size">
+                <img src="/photos/{{ p.file }}" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.alt }}" loading="lazy" decoding="async" />
+              </a>
+              <figcaption><span class="frame__num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span> {{ p.title }}</figcaption>
+            </figure>
+            {%- endfor %}
+          </div>
         </div>
-        <div class="trio">
-          <a class="out cell" href="{{ site.instagram }}" target="_blank" rel="noopener">
-            <span class="out__num">5A</span>
-            <h3 class="out__title">ben.atlarge</h3>
-            <p class="out__blurb">
-              New work first, walk-up dates first. The fastest way to know
-              where I’ll be.
+      </section>
+
+      <!-- ===================== about ===================== -->
+      <section class="statement" aria-labelledby="about-h">
+        <div class="wrap">
+          <div class="statement__inner">
+            <h2 id="about-h" class="label">About</h2>
+            <p class="statement__big">{% for w in statement.split(" ") %}<span class="ink">{{ w }}</span> {% endfor %}</p>
+            <p class="statement__body">
+              I’m Ben, a self-taught photographer with darkroom roots. No gray
+              backdrops, no corporate polish: just outdoor light, patience and
+              a lot of treats.
             </p>
-            <span class="out__dest">Instagram &nearr;</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== sessions ===================== -->
+      <section class="section wrap" aria-labelledby="sessions-h">
+        <h2 id="sessions-h" class="label">Sessions</h2>
+        <div class="rows">
+          <a class="row" href="/work">
+            <span class="row__name">Walk-up</span>
+            <span>Find me at a pop-up. A few minutes with your animal, no appointment, and your proofs land in a private gallery.</span>
+            <span class="row__meta">No sitting fee</span>
+            <span class="row__arrow" aria-hidden="true">&rarr;</span>
           </a>
-          <a class="out cell" href="{{ site.substack }}">
-            <span class="out__num">6</span>
-            <h3 class="out__title">Serial Pessimist</h3>
-            <p class="out__blurb">
-              Essays on autism, work, and institutions that weren’t built for
-              you. Written from inside it.
-            </p>
-            <span class="out__dest">Substack &nearr;</span>
-          </a>
-          <a class="out cell" href="mailto:{{ site.email }}">
-            <span class="out__num">6A</span>
-            <h3 class="out__title">Email</h3>
-            <p class="out__blurb">
-              Bookings, questions, a dog you think I should meet. I answer
-              everything, in order.
-            </p>
-            <span class="out__dest">{{ site.email }} &rarr;</span>
+          <a class="row" href="/work#sessions">
+            <span class="row__name">Private</span>
+            <span>Forty-five minutes, two hours, or as long as it takes. Your place, a park, or somewhere they love.</span>
+            <span class="row__meta">From $175</span>
+            <span class="row__arrow" aria-hidden="true">&rarr;</span>
           </a>
         </div>
+        <p>You keep the keepers: prints or full-resolution downloads of the frames you love, and only those.</p>
       </section>
 
     <script type="application/ld+json">
@@ -114,7 +136,7 @@ lightbox: true
         "name": "Ben Doyle Gray Photography",
         "url": "https://bendoylegray.com",
         "image": "https://bendoylegray.com/og-image.png",
-        "description": "Dog photography around DuPage County, Illinois. Walk-up sessions with no sitting fee, private sessions, and prints.",
+        "description": "Animal photography around DuPage County, Illinois. Walk-up sessions with no sitting fee, private sessions, and prints.",
         "email": "ben@bendoylegray.com",
         "areaServed": "DuPage County, Illinois",
         "address": {

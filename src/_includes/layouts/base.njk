@@ -1,5 +1,5 @@
-{#- The shell for every built page: <head>, the slab, the top bar and
-    the footer. Pages set these in their front matter:
+{#- The shell for every built page: <head>, the top bar and the footer.
+    Pages set these in their front matter:
 
       title          <title>                       (required)
       description    meta description              (required)
@@ -9,8 +9,8 @@
       ogType         "website" or "article"   (defaults to website)
       canonical      full URL        (defaults to site.url + page URL)
       navKey         "photos" | "work" | "blog": which page this is,
-                     so the bar and footer don't link to themselves
-      barLabel       the wide middle cell of the top bar
+                     so the bar marks it as the current page
+      barLabel       the small label in the middle of the top bar
       css            extra stylesheets, e.g. ["/assets/css/blog.css"]
       lightbox       true to load fslightbox (front page)          -#}
 {%- set pageTitle = ogTitle or title -%}
@@ -24,7 +24,7 @@
     <title>{{ title }}</title>
     <meta name="description" content="{{ description }}" />
     <link rel="canonical" href="{{ pageUrl }}" />
-    <meta name="theme-color" content="#e4e5e0" />
+    <meta name="theme-color" content="#f1f0ec" />
 
     <meta property="og:type" content="{{ ogType or 'website' }}" />
     <meta property="og:site_name" content="Ben Doyle Gray" />
@@ -50,7 +50,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/assets/css/site.css" />
@@ -59,15 +59,18 @@
     {%- endfor %}
   </head>
   <body>
-    <div class="slab">
-      {% include "partials/bar.njk" %}
+    {% include "partials/bar.njk" %}
 
-      {{ content | safe }}
+    <main id="main">
+{{ content | safe }}
+    </main>
 
-      {% include "partials/foot.njk" %}
-    </div>
+    {% include "partials/foot.njk" %}
 
     <script src="/assets/js/main.js" defer></script>
+    {%- if navKey == "photos" %}
+    <script src="/assets/js/exhibit.js" defer></script>
+    {%- endif %}
     {%- if lightbox %}
     <script src="/assets/js/vendor/fslightbox.js" defer></script>
     {%- endif %}
