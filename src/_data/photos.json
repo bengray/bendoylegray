@@ -134,20 +134,20 @@
       "alt": "A tan dog with big ears and a chain collar, looking straight at the camera"
     },
     {
-      "file": "bicycle.jpg",
-      "width": 640,
-      "height": 480,
-      "category": "street",
-      "title": "Bicycle",
-      "alt": "An old bicycle leaning against a brick wall under a barred window"
-    },
-    {
       "file": "Hazy9.jpg",
       "width": 1001,
       "height": 1500,
       "category": "dog",
       "title": "Hazy",
       "alt": "A white dog with a dark patch over one eye, tongue out, in autumn light"
+    },
+    {
+      "file": "bicycle.jpg",
+      "width": 640,
+      "height": 480,
+      "category": "street",
+      "title": "Bicycle",
+      "alt": "An old bicycle leaning against a brick wall under a barred window"
     }
   ]
 }
