@@ -342,6 +342,13 @@ a {
   color: var(--ink);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .frame {
+    animation: spotlight linear both;
+    animation-timeline: view(inline);
+  }
+}
+
 .strip-foot {
   display: flex;
   flex-wrap: wrap;
