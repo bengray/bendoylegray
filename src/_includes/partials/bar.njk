@@ -7,7 +7,7 @@
   <nav class="bar__nav" aria-label="Site">
     <a href="/"{% if navKey == "photos" %} aria-current="page"{% endif %}>Photographs</a>
     <a href="/about"{% if navKey == "about" %} aria-current="page"{% endif %}>About</a>
-    <a href="/blog/"{% if navKey == "blog" %} aria-current="page"{% endif %}>Blog</a>
+    {# <a href="/blog/"{% if navKey == "blog" %} aria-current="page"{% endif %}>Blog</a> #}
     <a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram &nearr;</a>
     <a class="pill" href="/work"{% if navKey == "work" %} aria-current="page"{% endif %}>Work with me</a>
   </nav>
