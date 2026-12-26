@@ -8,14 +8,17 @@ barLabel: Blog
 css: ["/assets/css/blog.css"]
 ---
       <section class="intro wrap" aria-labelledby="blog-h">
-        <h1 id="blog-h">Blog</h1>
+        <h1 id="blog-h">Outside of the frame</h1>
         <div class="intro__aside">
-          <p>The dogs, the sessions, and the frames behind them.</p>
+          <p>Notes on animals, photographs, and everything just past the edge</p>
           <a class="pill" href="/blog/feed.xml">Follow by RSS &nearr;</a>
         </div>
       </section>
-
+      <section class="wrap">
+                <div class="controls"></div>
+</section>
       <section class="section wrap" aria-label="Posts">
+
         {%- if collections.posts.length %}
         <ol class="rows">
           {%- for post in collections.posts %}
