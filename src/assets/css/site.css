@@ -787,6 +787,14 @@ a {
   color: var(--on-dark-muted);
 }
 
+.prose .right {
+  display: block;
+  margin: 0 0 24px 24px;
+  float: right;
+  max-width: 320px;
+  border-radius: 8px;
+}
+
 /* ===================== motion ===================== */
 /* Scroll-linked effects run where the browser supports them (Chrome,
    Edge). Elsewhere the page simply shows everything, still. */
