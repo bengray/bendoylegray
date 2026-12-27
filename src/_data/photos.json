@@ -5,6 +5,30 @@
   },
   "exhibit": [
     {
+      "file": "rocky_bw_edit.jpg",
+      "width": 1970,
+      "height": 1576,
+      "category": "dog",
+      "title": "Profile",
+      "alt": "A photograph of a black dog in profile"
+    },
+    {
+      "file": "hug_bw_edit.jpg",
+      "width": 2576,
+      "height": 1717,
+      "category": "dog",
+      "title": "Last Hug",
+      "alt": "A black and white photo of a man hugging his dog."
+    },
+    {
+      "file": "paw_bw_edit.jpg",
+      "width": 2576,
+      "height": 1449,
+      "category": "dog",
+      "title": "Paw",
+      "alt": "A black and white photo of a dog's paw being cradled by two people's hands."
+    },
+    {
       "file": "IMG_6185.jpg",
       "width": 1500,
       "height": 1000,
