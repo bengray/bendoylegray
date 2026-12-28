@@ -65,7 +65,7 @@ statement: "Every animal has a whole personality. Most pet photos sand it off. I
               </a>
               <figcaption>
                 <span><span class="frame__num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span> {{ p.title }}</span>
-                <span>{{ cats[p.category].one }}</span>
+                {# <span>{{ cats[p.category].one }}</span> #}
               </figcaption>
             </figure>
             {%- endfor %}
