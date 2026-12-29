@@ -5,20 +5,20 @@
   },
   "exhibit": [
     {
-      "file": "rocky_bw_edit.jpg",
-      "width": 1970,
-      "height": 1576,
-      "category": "dog",
-      "title": "Profile",
-      "alt": "A photograph of a black dog in profile"
-    },
-    {
       "file": "hug_bw_edit.jpg",
       "width": 2576,
       "height": 1717,
       "category": "dog",
       "title": "Last Hug",
       "alt": "A black and white photo of a man hugging his dog."
+    },
+    {
+      "file": "rocky_bw_edit.jpg",
+      "width": 1970,
+      "height": 1576,
+      "category": "dog",
+      "title": "Profile",
+      "alt": "A photograph of a black dog in profile"
     },
     {
       "file": "paw_bw_edit.jpg",
