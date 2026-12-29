@@ -13,14 +13,6 @@
       "alt": "A black and white photo of a man hugging his dog."
     },
     {
-      "file": "rocky_bw_edit.jpg",
-      "width": 1970,
-      "height": 1576,
-      "category": "dog",
-      "title": "Profile",
-      "alt": "A photograph of a black dog in profile"
-    },
-    {
       "file": "paw_bw_edit.jpg",
       "width": 2576,
       "height": 1449,
@@ -28,6 +20,15 @@
       "title": "Paw",
       "alt": "A black and white photo of a dog's paw being cradled by two people's hands."
     },
+    {
+      "file": "rocky_bw_edit.jpg",
+      "width": 1970,
+      "height": 1576,
+      "category": "dog",
+      "title": "Profile",
+      "alt": "A photograph of a black dog in profile"
+    },
+
     {
       "file": "IMG_6185.jpg",
       "width": 1500,
