@@ -20,6 +20,7 @@ LAYOUT
     index.njk                   the front page             -> /
     work.njk                    Work with me: sessions,    -> /work
                                 prices, booking
+    thanks.njk                  after the inquiry form     -> /thanks
     blog/index.njk              the blog index             -> /blog/
     blog/posts/*.md             the posts                  -> /blog/<slug>/
     blog/feed.njk               Atom feed                  -> /blog/feed.xml
@@ -28,6 +29,7 @@ LAYOUT
     _data/photos.json           the front page photos: the exhibit
                                 strip, in order
     _data/site.json             name, URL, email, Instagram, Substack
+    _data/walkup.json           the next walk-up date
     _includes/layouts/base.njk  <head>, top bar, footer: every built page
     _includes/layouts/post.njk  a blog post
     _includes/partials/         the top bar, the footer (shot.njk is
@@ -41,6 +43,7 @@ LAYOUT
     assets/js/main.js           footer year (and the old wordmark)
     assets/js/exhibit.js        front page: filters, Exhibit/Index
                                 switch, the strip's arrows
+    assets/js/work.js           Work with me: walk-up box, form choice
     assets/js/vendor/           third-party (fslightbox)
     photos/                     the photographs
     prints/                     portfolio screenshots for the-work
@@ -57,6 +60,23 @@ strip height
 Copy, prices                  -> src/work.njk or src/index.njk directly
 Links in the bar and footer   -> src/_includes/partials/
 Email, Instagram, Substack    -> src/_data/site.json
+
+THE NEXT WALK-UP
+----------------
+src/_data/walkup.json fills the "Next walk-up" box on Work with me:
+  "date"   2027-03-14 style, or "" when nothing is set
+  "time"   as you want it to read (optional)
+  "place"  as you want it to read (optional)
+  "link"   a map or event page (optional)
+With no date, or once the date has passed, the box says the next one
+isn't set yet.
+
+THE INQUIRY FORM
+----------------
+The form on Work with me is handled by Netlify. Once, in the Netlify
+dashboard: Forms > Enable form detection, then deploy again. To get
+each message by email: Forms > Submission notifications. People land
+on src/thanks.njk after sending. The form can't send from localhost.
 
 FRONT PAGE PHOTOS
 -----------------

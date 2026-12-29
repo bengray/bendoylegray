@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 permalink: /work.html
 title: "Work with me: Ben Doyle Gray Photography"
-description: "Dog photography sessions around DuPage County, Illinois. Walk-up sessions with no sitting fee, and private sessions from $175."
+description: "Dog and cat photography sessions around DuPage County, Illinois. Walk-up sessions with no sitting fee, and private sessions from $175."
 canonical: https://bendoylegray.com/work
 ogDescription: "Walk-up sessions with no sitting fee, and private sessions from $175, around DuPage County."
 navKey: work
@@ -12,24 +12,46 @@ barLabel: Work with me
         <h1 id="work-h">Work with me</h1>
         <div class="intro__aside">
           <p>
-            I photograph other people’s dogs around DuPage County. Outdoors,
-            high contrast, and nothing posed that doesn’t have to be. You get
-            the dog you actually live with, not the one from the brochure.
+            I photograph other people’s dogs and cats around DuPage County.
+            High contrast, and nothing posed that doesn’t have to be. Dogs
+            mostly outdoors, cats wherever they’ve decided to be. You get the
+            animal you actually live with, not the one from the brochure.
           </p>
           <a class="pill" href="#sessions">Book a session &darr;</a>
         </div>
       </section>
 
-      <!-- ===================== next walk-up ===================== -->
-      <div class="wrap">
-        <div class="rows">
-          <a class="row row--slim" href="{{ site.instagram }}" target="_blank" rel="noopener">
-            <span class="row__name">Next walk-up: dates go up on Instagram first</span>
-            <span class="row__meta">&commat;ben.atlarge</span>
-            <span class="row__arrow" aria-hidden="true">&nearr;</span>
-          </a>
+      <!-- ===================== next walk-up =====================
+           The date comes from src/_data/walkup.json. Leave "date" empty
+           there and this says the next one isn't set. Once a date has
+           passed, work.js switches to that message on its own. -->
+      <section class="wrap" id="walk-up" aria-labelledby="next-h">
+        <div class="next">
+          <h2 id="next-h" class="label">Next walk-up</h2>
+          {%- if walkup.date %}
+          <div class="next__body" data-walkup="{{ walkup.date }}">
+            <p class="next__big"><time datetime="{{ walkup.date }}">{{ walkup.date | walkupDate }}</time></p>
+            <p>
+              {%- if walkup.time %}{{ walkup.time }}{% endif %}
+              {%- if walkup.time and walkup.place %} &middot; {% endif %}
+              {%- if walkup.place %}{{ walkup.place }}{% endif %}
+              {%- if walkup.time or walkup.place %}<br />{% endif %}
+              No sitting fee, no appointment.
+            </p>
+          </div>
+          {%- endif %}
+          <div class="next__body" data-walkup-none{% if walkup.date %} hidden{% endif %}>
+            <p class="next__big">The next date isn’t set yet.</p>
+            <p>New ones go up on Instagram first, then here.</p>
+          </div>
+          <div class="next__links">
+            {%- if walkup.date and walkup.link %}
+            <a class="pill" data-walkup-link href="{{ walkup.link }}" target="_blank" rel="noopener">Where to find me &nearr;</a>
+            {%- endif %}
+            <a class="pill" href="{{ site.instagram }}" target="_blank" rel="noopener">&commat;ben.atlarge &nearr;</a>
+          </div>
         </div>
-      </div>
+      </section>
 
       <!-- ===================== walk-up sessions ===================== -->
       <section class="section wrap" aria-labelledby="how-h">
@@ -43,7 +65,7 @@ barLabel: Work with me
             <h3>Walk up</h3>
             <p>
               Find me at a pop-up session. No sitting fee, no appointment. Just
-              you, your dog, and a few minutes.
+              you, your animal, and a few minutes.
             </p>
           </li>
           <li class="step">
@@ -64,13 +86,25 @@ barLabel: Work with me
             </p>
           </li>
         </ol>
+        <div class="trio">
+          {%- for file in ["terrier.jpg", "kahlua.jpg", "Hazy9.jpg"] %}
+          {%- for p in photos.exhibit %}
+          {%- if p.file == file %}
+          <figure>
+            <img src="/photos/{{ p.file }}" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.alt }}" loading="lazy" decoding="async" />
+            <figcaption>{{ p.title }}</figcaption>
+          </figure>
+          {%- endif %}
+          {%- endfor %}
+          {%- endfor %}
+        </div>
       </section>
 
       <!-- ===================== private sessions ===================== -->
       <section class="section wrap" id="sessions" aria-labelledby="sessions-h">
         <div class="section__head">
           <h2 id="sessions-h">Private sessions</h2>
-          <p class="label">Three ways in &middot; One way out: the prints you keep</p>
+          <p class="label">Three ways in &middot; Edited frames included</p>
         </div>
         <div class="rates">
           <article class="rate">
@@ -83,7 +117,7 @@ barLabel: Work with me
               </div>
               <div>
                 <dt>Place</dt>
-                <dd>Your home, a park, or somewhere the dog loves</dd>
+                <dd>Your home, a park, or somewhere they love</dd>
               </div>
               <div>
                 <dt>You get</dt>
@@ -91,7 +125,7 @@ barLabel: Work with me
               </div>
             </dl>
             <p class="rate__blurb">Enough for a pet with a short attention span, which is most of them.</p>
-            <a class="pill" href="mailto:ben@bendoylegray.com?subject=Private%20session%20(The%20Short%20One)">Book by email &rarr;</a>
+            <a class="pill" href="#book" data-pick="The Short One">Book The Short One &darr;</a>
           </article>
 
           <article class="rate">
@@ -104,7 +138,7 @@ barLabel: Work with me
               </div>
               <div>
                 <dt>Place</dt>
-                <dd>2 Locations: your place, a park, somewhere the dog loves</dd>
+                <dd>2 Locations: your place, a park, somewhere they love</dd>
               </div>
               <div>
                 <dt>You get</dt>
@@ -112,7 +146,7 @@ barLabel: Work with me
               </div>
             </dl>
             <p class="rate__blurb">Room to let the pet get bored of me first. That's when the good frames happen.</p>
-            <a class="pill" href="mailto:ben@bendoylegray.com?subject=Private%20session%20(The%20Long%20One)">Book by email &rarr;</a>
+            <a class="pill" href="#book" data-pick="The Long One">Book The Long One &darr;</a>
           </article>
 
           <article class="rate rate--last">
@@ -133,7 +167,87 @@ barLabel: Work with me
               </div>
             </dl>
             <p class="rate__blurb">For pets who are running out of time. Booked on short notice. I will move things to accommodate you.</p>
-            <a class="pill" href="mailto:ben@bendoylegray.com?subject=Private%20session%20(The%20Last%20One)">Book by email &rarr;</a>
+            <a class="pill" href="#book" data-pick="The Last One">Book The Last One &darr;</a>
           </article>
         </div>
       </section>
+
+      <!-- ===================== host a walk-up ===================== -->
+      <section class="section wrap" id="host" aria-labelledby="host-h">
+        <div class="section__head">
+          <h2 id="host-h">Host a walk-up</h2>
+          <p class="label">For shops, groomers, breweries, anyone with regulars on leashes</p>
+        </div>
+        <div class="split">
+          <img src="/photos/attention.jpg" width="1600" height="975" alt="A black and white dog licking its nose, eyes fixed on something off camera" loading="lazy" decoding="async" />
+          <div class="split__text">
+            <p>
+              You have the spot and the people who love their animals. I bring
+              the camera and the treats. Your customers walk up, get a few
+              minutes with me, and pay no sitting fee.
+            </p>
+            <p>
+              Tell me about your place and a day that might suit it, and we’ll
+              work out the rest together.
+            </p>
+            <a class="pill" href="#book" data-pick="Hosting a walk-up">Offer a spot &darr;</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== the form =====================
+           Netlify reads this form when it deploys, and collects what
+           people send under Forms in the site's dashboard. Form detection
+           has to be switched on there first. See the README. -->
+      <section class="section wrap" id="book" aria-labelledby="book-h">
+        <div class="section__head">
+          <h2 id="book-h">Tell me who I’m meeting</h2>
+          <p class="label">Nothing is booked until we’ve both said yes</p>
+        </div>
+        <div class="split split--form">
+          <div class="split__text">
+            <p>
+              A few lines is plenty. I’ll write back by email to sort out a day
+              and a place.
+            </p>
+            <p>
+              Rather skip the form? Write to
+              <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
+            </p>
+          </div>
+          <form class="form" name="inquiry" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="inquiry" />
+            <input type="hidden" name="subject" value="Work with me: new inquiry (%{submissionId})" />
+            <p hidden>
+              <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+            </p>
+            <p class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required />
+            </p>
+            <p class="field">
+              <label for="f-email">Your email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required />
+            </p>
+            <p class="field field--wide">
+              <label for="f-about">What it’s about</label>
+              <select id="f-about" name="about" required>
+                <option value="">Pick one</option>
+                <option value="The Short One">The Short One, $175</option>
+                <option value="The Long One">The Long One, $350</option>
+                <option value="The Last One">The Last One, $300</option>
+                <option>Hosting a walk-up</option>
+                <option>Something else</option>
+              </select>
+            </p>
+            <p class="field field--wide">
+              <label for="f-message">Tell me about them</label>
+              <textarea id="f-message" name="message" rows="5" aria-describedby="f-hint" required></textarea>
+              <span class="field__hint" id="f-hint">Their name, what they’re like, and any days that work. If you’re hosting, tell me about your place instead.</span>
+            </p>
+            <button class="pill pill--solid" type="submit">Send it &rarr;</button>
+          </form>
+        </div>
+      </section>
+
+      <script src="/assets/js/work.js" defer></script>

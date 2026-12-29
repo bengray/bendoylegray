@@ -70,19 +70,19 @@
     },
     {
       "file": "Derby.jpg",
-      "width": 640,
-      "height": 410,
-      "category": "cat",
-      "title": "Blue Eyes",
-      "alt": "A blue-eye sphinx cat looking straight at the camera"
-    },
-    {
-      "file": "blue-eyes-1-web.jpg",
       "width": 1500,
       "height": 1362,
       "category": "cat",
       "title": "Derby",
       "alt": "A fluffy gray and white cat with blue eyes, head tilted, looking straight at the camera"
+    },
+    {
+      "file": "blue-eyes-1-web.jpg",
+      "width": 640,
+      "height": 410,
+      "category": "cat",
+      "title": "Blue Eyes",
+      "alt": "A hairless sphynx cat with blue eyes, held up beside a person in a denim jacket, looking straight at the camera"
     },
     {
       "file": "terrier.jpg",

@@ -44,6 +44,21 @@ export default function (eleventyConfig) {
     new Date(date).toISOString().slice(0, 10)
   );
 
+  // "Saturday, March 14", for the next walk-up in _data/walkup.json.
+  // Stops the build if the date isn't written as YYYY-MM-DD.
+  eleventyConfig.addFilter("walkupDate", (date) => {
+    const day = new Date(`${date}T00:00:00Z`);
+    if (Number.isNaN(day.getTime())) {
+      throw new Error(`walkup.json: "${date}" should look like 2027-03-14`);
+    }
+    return day.toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      timeZone: "UTC",
+    });
+  });
+
   // Numbers the frames on the front page so each one develops a beat
   // after the last (the --i in site.css). Caps at 4 like the original.
   eleventyConfig.addFilter("numberShots", (rows) => {
