@@ -4,6 +4,14 @@
     "cat": { "label": "Cats", "one": "Cat" }
   },
   "exhibit": [
+     {
+      "file": "rocky_smile.jpg",
+      "width": 2029,
+      "height": 1623,
+      "category": "dog",
+      "title": "Smile",
+      "alt": "A black dog looking off camera with a cheerful smile"
+    },
     {
       "file": "hug_bw_edit.jpg",
       "width": 2576,
@@ -46,6 +54,14 @@
       "alt": "Close-up of a husky's face, looking up at the camera with blue eyes"
     },
     {
+      "file": "3U3A3727.jpg",
+      "width": 3336,
+      "height": 2429,
+      "category": "cat",
+      "title": "Half squint",
+      "alt": "photo of a cat squinting"
+    },
+    {
       "file": "skye-v2.jpg",
       "width": 2950,
       "height": 4806,
@@ -60,6 +76,22 @@
       "category": "cat",
       "title": "Two slits",
       "alt": "Black and white: half of a tabby cat's face seen through a narrow bright gap, one eye sharp"
+    },
+    {
+      "file": "3U3A7336.jpg",
+      "width": 1838,
+      "height": 2757,
+      "category": "cat",
+      "title": "Curiosity",
+      "alt": "Photo of a tabby kitten looking off camera curiously"
+    },
+    {
+      "file": "3U3A6904.jpg",
+      "width": 2532,
+      "height" : 2852,
+      "category": "cat",
+      "title": "Scar",
+      "alt": "Photo of a kitten with a scar on his nose"
     },
     {
       "file": "good-girl.jpg",
@@ -100,6 +132,14 @@
       "category": "dog",
       "title": "Attention",
       "alt": "A black and white dog licking its nose, eyes fixed on something off camera"
+    },
+        {
+      "file": "leash.jpg",
+      "width": 2153,
+      "height": 3008,
+      "category": "dog",
+      "title": "Leash",
+      "alt": "A black dog with his leash laying over his face"
     },
     {
       "file": "kahlua.jpg",
