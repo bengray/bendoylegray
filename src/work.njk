@@ -6,8 +6,9 @@ description: "Dog and cat photography sessions around DuPage County, Illinois. W
 canonical: https://bendoylegray.com/work
 ogDescription: "Walk-up sessions with no sitting fee, and private sessions from $175, around DuPage County."
 navKey: work
-barLabel: Work with me
+lightbox: true
 ---
+{%- from "partials/spread.njk" import spreads -%}
       <section class="intro wrap" aria-labelledby="work-h">
         <h1 id="work-h">Work with me</h1>
         <div class="intro__aside">
@@ -17,7 +18,7 @@ barLabel: Work with me
             mostly outdoors, cats wherever they’ve decided to be. You get the
             animal you actually live with, not the one from the brochure.
           </p>
-          <a class="pill" href="#sessions">Book a session &darr;</a>
+          <a class="btn" href="#book">Book a session</a>
         </div>
       </section>
 
@@ -27,7 +28,7 @@ barLabel: Work with me
            passed, work.js switches to that message on its own. -->
       <section class="wrap" id="walk-up" aria-labelledby="next-h">
         <div class="next">
-          <h2 id="next-h" class="label">Next walk-up</h2>
+          <h2 id="next-h" class="small">Next walk-up</h2>
           {%- if walkup.date %}
           <div class="next__body" data-walkup="{{ walkup.date }}">
             <p class="next__big"><time datetime="{{ walkup.date }}">{{ walkup.date | walkupDate }}</time></p>
@@ -46,9 +47,9 @@ barLabel: Work with me
           </div>
           <div class="next__links">
             {%- if walkup.date and walkup.link %}
-            <a class="pill" data-walkup-link href="{{ walkup.link }}" target="_blank" rel="noopener">Where to find me &nearr;</a>
+            <a class="btn btn--line" data-walkup-link href="{{ walkup.link }}" target="_blank" rel="noopener">Where to find me</a>
             {%- endif %}
-            <a class="pill" href="{{ site.instagram }}" target="_blank" rel="noopener">&commat;ben.atlarge &nearr;</a>
+            <a class="btn btn--line" href="{{ site.instagram }}" target="_blank" rel="noopener">&commat;ben.atlarge</a>
           </div>
         </div>
       </section>
@@ -57,11 +58,10 @@ barLabel: Work with me
       <section class="section wrap" aria-labelledby="how-h">
         <div class="section__head">
           <h2 id="how-h">Walk-up sessions</h2>
-          <p class="label">No sitting fee &middot; No appointment</p>
+          <p class="small">No sitting fee &middot; No appointment</p>
         </div>
         <ol class="steps">
           <li class="step">
-            <span class="label" aria-hidden="true">01</span>
             <h3>Walk up</h3>
             <p>
               Find me at a pop-up session. No sitting fee, no appointment. Just
@@ -69,16 +69,14 @@ barLabel: Work with me
             </p>
           </li>
           <li class="step">
-            <span class="label" aria-hidden="true">02</span>
             <h3>See your proofs</h3>
             <p>
               Every keeper from your session lands in a private online gallery,
               edited my way.
-              <a href="/">What they look like &rarr;</a>
+              <a href="/">What they look like</a>
             </p>
           </li>
           <li class="step">
-            <span class="label" aria-hidden="true">03</span>
             <h3>Keep the keepers</h3>
             <p>
               Buy prints or full-resolution downloads of the ones you love, and
@@ -86,25 +84,14 @@ barLabel: Work with me
             </p>
           </li>
         </ol>
-        <div class="trio">
-          {%- for file in ["terrier.jpg", "kahlua.jpg", "Hazy9.jpg"] %}
-          {%- for p in photos.exhibit %}
-          {%- if p.file == file %}
-          <figure>
-            <img src="/photos/{{ p.file }}" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.alt }}" loading="lazy" decoding="async" />
-            <figcaption>{{ p.title }}</figcaption>
-          </figure>
-          {%- endif %}
-          {%- endfor %}
-          {%- endfor %}
-        </div>
+        {{ spreads([["terrier.jpg", "kahlua.jpg", "Hazy9.jpg"]], photos.exhibit) }}
       </section>
 
       <!-- ===================== private sessions ===================== -->
       <section class="section wrap" id="sessions" aria-labelledby="sessions-h">
         <div class="section__head">
           <h2 id="sessions-h">Private sessions</h2>
-          <p class="label">Three ways in &middot; Edited frames included</p>
+          <p class="small">Three ways in &middot; Edited frames included</p>
         </div>
         <div class="rates">
           <article class="rate">
@@ -125,7 +112,7 @@ barLabel: Work with me
               </div>
             </dl>
             <p class="rate__blurb">Enough for a pet with a short attention span, which is most of them.</p>
-            <a class="pill" href="#book" data-pick="The Short One">Book The Short One &darr;</a>
+            <a class="btn btn--line" href="#book" data-pick="The Short One">Book The Short One</a>
           </article>
 
           <article class="rate">
@@ -146,10 +133,10 @@ barLabel: Work with me
               </div>
             </dl>
             <p class="rate__blurb">Room to let the pet get bored of me first. That's when the good frames happen.</p>
-            <a class="pill" href="#book" data-pick="The Long One">Book The Long One &darr;</a>
+            <a class="btn btn--line" href="#book" data-pick="The Long One">Book The Long One</a>
           </article>
 
-          <article class="rate rate--last">
+          <article class="rate rate--last" id="last">
             <h3 class="rate__kind">The Last One</h3>
             <p class="rate__price">$300</p>
             <dl class="spec">
@@ -167,7 +154,7 @@ barLabel: Work with me
               </div>
             </dl>
             <p class="rate__blurb">For pets who are running out of time. Booked on short notice. I will move things to accommodate you.</p>
-            <a class="pill" href="#book" data-pick="The Last One">Book The Last One &darr;</a>
+            <a class="btn btn--line" href="#book" data-pick="The Last One">Book The Last One</a>
           </article>
         </div>
       </section>
@@ -176,10 +163,10 @@ barLabel: Work with me
       <section class="section wrap" id="host" aria-labelledby="host-h">
         <div class="section__head">
           <h2 id="host-h">Host a walk-up</h2>
-          <p class="label">For shops, groomers, breweries, anyone with regulars on leashes</p>
+          <p class="small">For shops, groomers, breweries, anyone with regulars on leashes</p>
         </div>
         <div class="split">
-          <img src="/photos/attention.jpg" width="1600" height="975" alt="A black and white dog licking its nose, eyes fixed on something off camera" loading="lazy" decoding="async" />
+          <img src="/photos/attention.jpg" alt="A black and white dog licking its nose, eyes fixed on something off camera" sizes="(max-width: 760px) 100vw, 60vw" loading="lazy" />
           <div class="split__text">
             <p>
               You have the spot and the people who love their animals. I bring
@@ -190,7 +177,7 @@ barLabel: Work with me
               Tell me about your place and a day that might suit it, and we’ll
               work out the rest together.
             </p>
-            <a class="pill" href="#book" data-pick="Hosting a walk-up">Offer a spot &darr;</a>
+            <a class="btn btn--line" href="#book" data-pick="Hosting a walk-up">Offer a spot</a>
           </div>
         </div>
       </section>
@@ -202,7 +189,7 @@ barLabel: Work with me
       <section class="section wrap" id="book" aria-labelledby="book-h">
         <div class="section__head">
           <h2 id="book-h">Tell me who I’m meeting</h2>
-          <p class="label">Nothing is booked until we’ve both said yes</p>
+          <p class="small">Nothing is booked until we’ve both said yes</p>
         </div>
         <div class="split split--form">
           <div class="split__text">
@@ -245,7 +232,7 @@ barLabel: Work with me
               <textarea id="f-message" name="message" rows="5" aria-describedby="f-hint" required></textarea>
               <span class="field__hint" id="f-hint">Their name, what they’re like, and any days that work. If you’re hosting, tell me about your place instead.</span>
             </p>
-            <button class="pill pill--solid" type="submit">Send it &rarr;</button>
+            <button class="btn" type="submit">Send it</button>
           </form>
         </div>
       </section>

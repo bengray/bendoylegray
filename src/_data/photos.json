@@ -1,10 +1,6 @@
 {
-  "categories": {
-    "dog": { "label": "Dogs", "one": "Dog" },
-    "cat": { "label": "Cats", "one": "Cat" }
-  },
   "exhibit": [
-     {
+    {
       "file": "rocky_smile.jpg",
       "width": 2029,
       "height": 1623,
@@ -36,14 +32,14 @@
       "title": "Profile",
       "alt": "A photograph of a black dog in profile"
     },
-
     {
       "file": "IMG_6185.jpg",
       "width": 1500,
       "height": 1000,
       "category": "dog",
       "title": "Looking up",
-      "alt": "A white husky seen from above, upside down, looking up at the camera with blue eyes"
+      "alt": "A white husky seen from above, upside down, looking up at the camera with blue eyes",
+      "note": "Seen from above, upside down."
     },
     {
       "file": "Skye-looking-up.jpg",
@@ -56,10 +52,11 @@
     {
       "file": "3U3A3727.jpg",
       "width": 3336,
-      "height": 2429,
+      "height": 2649,
       "category": "cat",
       "title": "Half squint",
-      "alt": "photo of a cat squinting"
+      "alt": "photo of a cat squinting",
+      "note": "One eye isn’t convinced."
     },
     {
       "file": "skye-v2.jpg",
@@ -80,18 +77,20 @@
     {
       "file": "3U3A7336.jpg",
       "width": 1838,
-      "height": 2757,
+      "height": 2767,
       "category": "cat",
       "title": "Curiosity",
-      "alt": "Photo of a tabby kitten looking off camera curiously"
+      "alt": "Photo of a tabby kitten looking off camera curiously",
+      "note": "Something over there."
     },
     {
       "file": "3U3A6904.jpg",
       "width": 2532,
-      "height" : 2852,
+      "height": 2852,
       "category": "cat",
       "title": "Scar",
-      "alt": "Photo of a kitten with a scar on his nose"
+      "alt": "Photo of a kitten with a scar on his nose",
+      "note": "On the nose. Look close."
     },
     {
       "file": "good-girl.jpg",
@@ -99,7 +98,8 @@
       "height": 796,
       "category": "dog",
       "title": "Good girl",
-      "alt": "A pit bull in profile wearing a vest patch that reads certified good girl"
+      "alt": "A pit bull in profile wearing a vest patch that reads certified good girl",
+      "note": "It says so on the vest."
     },
     {
       "file": "Derby.jpg",
@@ -115,7 +115,8 @@
       "height": 410,
       "category": "cat",
       "title": "Blue Eyes",
-      "alt": "A hairless sphynx cat with blue eyes, held up beside a person in a denim jacket, looking straight at the camera"
+      "alt": "A hairless sphynx cat with blue eyes, held up beside a person in a denim jacket, looking straight at the camera",
+      "note": "And the person holding them up."
     },
     {
       "file": "terrier.jpg",
@@ -123,7 +124,8 @@
       "height": 1500,
       "category": "dog",
       "title": "Terrier",
-      "alt": "A small scruffy white dog with wild ears, mouth open, standing in grass"
+      "alt": "A small scruffy white dog with wild ears, mouth open, standing in grass",
+      "note": "The ears had other plans."
     },
     {
       "file": "attention.jpg",
@@ -131,15 +133,17 @@
       "height": 975,
       "category": "dog",
       "title": "Attention",
-      "alt": "A black and white dog licking its nose, eyes fixed on something off camera"
+      "alt": "A black and white dog licking its nose, eyes fixed on something off camera",
+      "note": "Fixed on something off camera."
     },
-        {
+    {
       "file": "leash.jpg",
       "width": 2153,
       "height": 3008,
       "category": "dog",
       "title": "Leash",
-      "alt": "A black dog with his leash laying over his face"
+      "alt": "A black dog with his leash laying over his face",
+      "note": "Right across the face. No complaints."
     },
     {
       "file": "kahlua.jpg",
@@ -163,7 +167,8 @@
       "height": 480,
       "category": "cat",
       "title": "Loki",
-      "alt": "A tabby cat with yellow eyes sitting by a window in soft side light"
+      "alt": "A tabby cat with yellow eyes sitting by a window in soft side light",
+      "note": "By the window, where the light is."
     },
     {
       "file": "georgie.jpg",
@@ -205,5 +210,59 @@
       "title": "Bruiser",
       "alt": "A tan dog with big ears and a chain collar, looking straight at the camera"
     }
+  ],
+  "opening": [
+    [
+      "paw_bw_edit.jpg"
+    ],
+    [
+      "rocky_bw_edit.jpg",
+      "rocky_smile.jpg"
+    ]
+  ],
+  "dogs": [
+    [
+      "leash.jpg",
+      "good-girl.jpg"
+    ],
+    [
+      "IMG_6185.jpg"
+    ],
+    [
+      "Skye-looking-up.jpg",
+      "terrier.jpg",
+      "Hazy9.jpg"
+    ],
+    [
+      "attention.jpg",
+      "skye-v2.jpg"
+    ],
+    [
+      "georgie.jpg",
+      "bruiser.jpg"
+    ],
+    [
+      "chihuahua-resize.jpg",
+      "Cosmo.jpg"
+    ]
+  ],
+  "cats": [
+    [
+      "3U3A3727.jpg"
+    ],
+    [
+      "3U3A6904.jpg",
+      "3U3A7336.jpg",
+      "kahlua.jpg"
+    ],
+    [
+      "two-slits.jpg",
+      "Derby.jpg"
+    ],
+    [
+      "blue-eyes-1-web.jpg",
+      "loki.jpg",
+      "aphie.jpg"
+    ]
   ]
 }

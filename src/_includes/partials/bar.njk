@@ -1,14 +1,13 @@
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar wrap">
-  <a class="bar__name" href="/"{% if navKey == "photos" %} aria-current="page"{% endif %}>Ben Doyle Gray</a>
-  {%- if barLabel %}
-  <span class="bar__label label">{{ barLabel }}</span>
-  {%- endif %}
-  <nav class="bar__nav" aria-label="Site">
-    <a href="/"{% if navKey == "photos" %} aria-current="page"{% endif %}>Photographs</a>
-    <a href="/about"{% if navKey == "about" %} aria-current="page"{% endif %}>About</a>
-    {# <a href="/blog/"{% if navKey == "blog" %} aria-current="page"{% endif %}>Blog</a> #}
-    <a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram &nearr;</a>
-    <a class="pill" href="/work"{% if navKey == "work" %} aria-current="page"{% endif %}>Work with me</a>
-  </nav>
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="bar__name" href="/"{% if navKey == "photos" %} aria-current="page"{% endif %}>Ben Doyle Gray</a>
+    <nav class="bar__nav" aria-label="Site">
+      <a href="/#dogs">Dogs</a>
+      <a href="/#cats">Cats</a>
+      <a href="/about"{% if navKey == "about" %} aria-current="page"{% endif %}>About</a>
+      {# <a href="/blog/"{% if navKey == "blog" %} aria-current="page"{% endif %}>Blog</a> #}
+      <a href="/work"{% if navKey == "work" %} aria-current="page"{% endif %}>Work with me</a>
+    </nav>
+  </div>
 </header>

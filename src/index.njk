@@ -1,131 +1,90 @@
 ---
 layout: layouts/base.njk
 permalink: /index.html
-title: "Ben Doyle Gray Photography: animal photographer in DuPage County, IL"
-description: "Ben Doyle Gray photographs dogs, cats and other animals around DuPage County, Illinois. Walk-up sessions with no sitting fee, private sessions, and prints of the keepers."
+title: "Ben Doyle Gray: documentary dog photographer in DuPage County, IL"
+description: "Ben Doyle Gray makes documentary photographs of dogs, and plenty of cats, around DuPage County, Illinois. Walk-up sessions with no sitting fee, private sessions, and prints."
 canonical: https://bendoylegray.com
-ogTitle: Ben Doyle Gray Photography
-ogDescription: "Animal photography around DuPage County, Illinois."
-ogImageAlt: "The name Ben Doyle Gray set in three stacked lines beside a strip of film negative."
+ogTitle: Ben Doyle Gray, documentary dog photographer
+ogDescription: "Documentary photographs of dogs, and plenty of cats, around DuPage County, Illinois."
+ogImageAlt: "A black and white photograph of a man hugging his dog, beside the name Ben Doyle Gray."
 navKey: photos
-barLabel: Animal portraits · DuPage County, IL
+night: true
 lightbox: true
-statement: "Every animal has a whole personality. Most pet photos sand it off. I’d rather catch the zoomies, the side-eye, and the ear that never stands up right."
 ---
-{%- set cats = photos.categories -%}
-{%- set count = photos.exhibit | length -%}
-      <!-- ===================== intro ===================== -->
-      <section class="intro wrap" aria-labelledby="intro-h">
-        <h1 id="intro-h">Animals photographed for their life and spirit</h1>
-        <div class="intro__aside">
-          <p>
-            Dogs, cats and the odd stranger around DuPage County. Shot
-            outdoors, edited with real contrast.
-          </p>
-          <p class="label">Scroll sideways through the work &darr;</p>
-        </div>
-      </section>
-
-      <!-- ===================== the exhibit =====================
-           The photos come from "exhibit" in src/_data/photos.json.
-           See the README for how to add, swap or reorder them. -->
-      <section id="work" aria-labelledby="work-h" data-exhibit>
-        <h2 id="work-h" class="sr-only">Photographs</h2>
-
-        <div class="wrap">
-          <div class="controls" data-js hidden>
-            <div class="filters" role="group" aria-label="Show">
-              <button type="button" aria-pressed="true" data-filter="all">All</button>
-              {%- for key, cat in cats %}
-              <button type="button" aria-pressed="false" data-filter="{{ key }}">{{ cat.label }}</button>
-              {%- endfor %}
-            </div>
-            <div class="controls__right">
-              <div class="toggle" role="group" aria-label="Layout">
-                <button type="button" aria-pressed="true" data-view="strip">Exhibit</button>
-                <button type="button" aria-pressed="false" data-view="index">Index</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div data-panel="strip">
-          <div class="strip" data-strip tabindex="0" role="region" aria-label="Photographs, scrolls sideways">
-            {%- for p in photos.exhibit %}
-            <figure class="frame" data-cat="{{ p.category }}" style="--w: {{ p.width }}; --h: {{ p.height }}">
-              <a href="/photos/{{ p.file }}" data-fslightbox="strip" aria-label="{{ p.title }}, open full size">
-                <img
-                  src="/photos/{{ p.file }}"
-                  width="{{ p.width }}"
-                  height="{{ p.height }}"
-                  alt="{{ p.alt }}"
-                  {% if loop.index <= 3 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
-                  decoding="async"
-                />
-              </a>
-              <figcaption>
-                <span><span class="frame__num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span> {{ p.title }}</span>
-                {# <span>{{ cats[p.category].one }}</span> #}
-              </figcaption>
-            </figure>
-            {%- endfor %}
-          </div>
-          <div class="wrap strip-foot">
-            <p class="label">Scroll, swipe or use the arrows &rarr;</p>
-            <div class="strip-nav" data-js hidden>
-              <button type="button" data-step="-1" aria-label="Previous photo">&larr;</button>
-              <button type="button" data-step="1" aria-label="Next photo">&rarr;</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="wrap" data-panel="index" hidden>
-          <div class="index">
-            {%- for p in photos.exhibit %}
-            <figure class="thumb" data-cat="{{ p.category }}">
-              <a href="/photos/{{ p.file }}" data-fslightbox="index" aria-label="{{ p.title }}, open full size">
-                <img src="/photos/{{ p.file }}" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.alt }}" loading="lazy" decoding="async" />
-              </a>
-              <figcaption><span class="frame__num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span> {{ p.title }}</figcaption>
-            </figure>
-            {%- endfor %}
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================== about ===================== -->
-      <section class="statement" aria-labelledby="about-h">
-        <div class="wrap">
-          <div class="statement__inner">
-            <h2 id="about-h" class="label">About</h2>
-            <p class="statement__big">{% for w in statement.split(" ") %}<span class="ink">{{ w }}</span> {% endfor %}</p>
-            <p class="statement__body">
-              I’m Ben, a self-taught photographer with darkroom roots. No gray
-              backdrops, no corporate polish: just outdoor light, patience and
-              a lot of treats.
+{%- from "partials/spread.njk" import spreads -%}
+{%- set list = photos.exhibit -%}
+{%- set lead = "hug_bw_edit.jpg" | photo(list) -%}
+      <!-- ===================== opening, on black ===================== -->
+      <div class="night">
+        <section class="lead" aria-labelledby="lead-h">
+          <div class="lead__text">
+            <h1 id="lead-h">I’d rather a photo look alive than polite.</h1>
+            <p>
+              I make documentary photographs of dogs around DuPage County,
+              Illinois. The side-eye, the overbite, the way she leans her
+              whole weight into your leg.
             </p>
+            <p class="acts"><a class="btn" href="/work">Book a session</a> <a href="#dogs">See the dogs</a></p>
           </div>
+          <figure>
+            <a href="/photos/{{ lead.file }}" data-fslightbox="photos" data-type="image" aria-label="{{ lead.title }}, open full size"><img src="/photos/{{ lead.file }}" alt="{{ lead.alt }}" sizes="(max-width: 900px) 100vw, 68vw" loading="eager" fetchpriority="high" /></a>
+            <figcaption><b>{{ lead.title }}</b></figcaption>
+          </figure>
+        </section>
+        <section class="wrap essay" aria-label="Black dogs, close up">
+          {{ spreads(photos.opening, list) }}
+          <p class="aside">
+            Some dogs are running out of time. Those sessions get booked on
+            short notice, and I will move things to accommodate you.
+            <a href="/work#last">Read about The Last One</a>
+          </p>
+        </section>
+      </div>
+
+      <!-- ===================== dogs =====================
+           The rows come from "dogs" in src/_data/photos.json. -->
+      <section class="wrap essay" id="dogs" aria-labelledby="dogs-h">
+        <header class="essay__head">
+          <h2 id="dogs-h">Dogs</h2>
+          <p>No gray backdrop, and no perfect sit. We go at your animal’s pace, and I bring the treats.</p>
+        </header>
+        {{ spreads(photos.dogs, list) }}
+      </section>
+
+      <!-- ===================== cats ===================== -->
+      <section class="wrap essay" id="cats" aria-labelledby="cats-h">
+        <header class="essay__head">
+          <h2 id="cats-h">Cats</h2>
+          <p>Photographed wherever they’ve decided to be.</p>
+        </header>
+        {{ spreads(photos.cats, list) }}
+      </section>
+
+      <!-- ===================== who, and how to book ===================== -->
+      <section class="field-note" aria-labelledby="how-h">
+        <img src="/photos/me2.jpg" alt="Ben kneeling in the grass with a camera, holding a treat out to a shaggy dog on a leash" sizes="(max-width: 900px) 100vw, 60vw" loading="lazy" />
+        <div>
+          <h2 id="how-h">How the pictures happen</h2>
+          <p>
+            I’m Ben, a self-taught photographer with darkroom roots. I get
+            down where the animal is, and I wait. Some of them won’t hold
+            still, and those are often the best pictures.
+          </p>
+          <p><a href="/about">More about me</a></p>
         </div>
       </section>
 
-      <!-- ===================== sessions ===================== -->
-      <section class="section wrap" aria-labelledby="sessions-h">
-        <h2 id="sessions-h" class="label">Sessions</h2>
-        <div class="rows">
-          <a class="row" href="/work">
-            <span class="row__name">Walk-up</span>
-            <span>Find me at a pop-up. A few minutes with your animal, no appointment, and your proofs land in a private gallery.</span>
-            <span class="row__meta">No sitting fee</span>
-            <span class="row__arrow" aria-hidden="true">&rarr;</span>
-          </a>
-          <a class="row" href="/work#sessions">
-            <span class="row__name">Private</span>
-            <span>Forty-five minutes, two hours, or as long as it takes. Your place, a park, or somewhere they love.</span>
-            <span class="row__meta">From $175</span>
-            <span class="row__arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-        <p>At a walk-up, you keep the keepers: prints or full-resolution downloads of the frames you love, and only those. Private sessions come with a set of edited frames included.</p>
+      <section class="wrap offers" aria-label="Sessions">
+        <a class="offer" href="/work#walk-up">
+          <h2>Walk-up</h2>
+          <p class="offer__price">No sitting fee</p>
+          <p>Find me at a pop-up. A few minutes with your animal, no appointment, then a private gallery. Buy prints or downloads of the frames you love, and only those.</p>
+        </a>
+        <a class="offer" href="/work#sessions">
+          <h2>Private</h2>
+          <p class="offer__price">From $175</p>
+          <p>Forty-five minutes, two hours, or as long as it takes. Your place, a park, or somewhere they love. Edited frames are included.</p>
+        </a>
       </section>
 
     <script type="application/ld+json">

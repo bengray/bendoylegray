@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+permalink: /404.html
+eleventyExcludeFromCollections: true
+title: "Page not found: Ben Doyle Gray"
+description: "That page isn’t here."
+night: true
+---
+{%- set p = "two-slits.jpg" | photo(photos.exhibit) -%}
+      <div class="night">
+        <section class="lead" aria-labelledby="lost-h">
+          <div class="lead__text">
+            <h1 id="lost-h">I looked. That page isn’t here.</h1>
+            <p>It moved, or the address has a typo in it.</p>
+            <p class="acts"><a class="btn" href="/">See the photographs</a> <a href="mailto:{{ site.email }}">Tell me what broke</a></p>
+          </div>
+          <figure>
+            <img src="/photos/{{ p.file }}" alt="{{ p.alt }}" sizes="(max-width: 900px) 100vw, 68vw" loading="eager" />
+            <figcaption><b>{{ p.title }}</b></figcaption>
+          </figure>
+        </section>
+      </div>

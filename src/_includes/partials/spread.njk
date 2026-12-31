@@ -1,0 +1,20 @@
+{#- Rows of whole, uncropped photos. `rows` is a list of rows from
+    _data/photos.json, each a list of file names. Every photo in a row
+    comes out the same height, whatever its shape. -#}
+{% macro picture(p, share) -%}
+<figure style="--r: {{ p.width / p.height }}"{% if p.width < p.height %} class="tall"{% endif %}>
+  <a href="/photos/{{ p.file }}" data-fslightbox="photos" data-type="image" aria-label="{{ p.title }}, open full size"><img src="/photos/{{ p.file }}" alt="{{ p.alt }}" sizes="(max-width: 700px) 100vw, {{ share }}vw" loading="lazy" /></a>
+  <figcaption><b>{{ p.title }}</b>{% if p.note %} {{ p.note }}{% endif %}</figcaption>
+</figure>
+{%- endmacro %}
+{% macro spreads(rows, list) -%}
+{%- for row in rows %}
+{%- set shape = row | rowShape(list) %}
+<div class="spread" style="--shape: {{ shape }}">
+  {%- for file in row %}
+  {%- set p = file | photo(list) %}
+  {{ picture(p, (100 * p.width / p.height / shape) | round) }}
+  {%- endfor %}
+</div>
+{%- endfor %}
+{%- endmacro %}

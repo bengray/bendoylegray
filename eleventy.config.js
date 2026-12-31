@@ -2,8 +2,10 @@
 //
 // What gets *built*: .njk and .md files (the front page, Work with me,
 // the blog). Everything else in src/ is copied across untouched,
-// including the older plain-HTML pages (404, the-work,
+// including the older plain-HTML pages (the-work,
 // design-engineering, résumé, Code Less Traveled).
+
+import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 
 export default function (eleventyConfig) {
   // ---------- copied as-is ----------
@@ -59,16 +61,30 @@ export default function (eleventyConfig) {
     });
   });
 
-  // Numbers the frames on the front page so each one develops a beat
-  // after the last (the --i in site.css). Caps at 4 like the original.
-  eleventyConfig.addFilter("numberShots", (rows) => {
-    let i = 0;
-    return rows.map((row) =>
-      row.map((shot) => {
-        i += 1;
-        return { ...shot, i: Math.min(i, 4), eager: i <= 2 };
-      })
-    );
+  // Looks a photo up in photos.json by file name. Stops the build if a
+  // layout names a photo that isn't in the list.
+  eleventyConfig.addFilter("photo", (file, list) => {
+    const found = list.find((p) => p.file === file);
+    if (!found) throw new Error(`photos.json: "${file}" isn't under "exhibit"`);
+    return found;
+  });
+  // How wide a row of photos is for its height (its shapes added up).
+  eleventyConfig.addFilter("rowShape", (row, list) =>
+    row.reduce((sum, file) => {
+      const p = list.find((q) => q.file === file);
+      return sum + (p ? p.width / p.height : 0);
+    }, 0)
+  );
+
+  // ---------- photo sizes ----------
+  // Every <img> on a built page gets smaller copies, so a phone doesn't
+  // download the full-size file. The originals still open on click.
+  // Leave width and height off the <img>: the plugin adds them, and a
+  // width of your own would limit it to that one size.
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    formats: ["webp", "jpeg"],
+    widths: [480, 640, 820, 1000, 1200, 1600, 2400],
+    htmlOptions: { imgAttributes: { decoding: "async" } },
   });
 
   return {

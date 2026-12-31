@@ -1,170 +1,25 @@
-/* The blog index and posts. Loaded after site.css, so it uses the
-   same colours and type from :root there. */
+/* Long reading: About, the blog index and posts. Loaded after site.css
+   and uses its colours and type. */
 
-/* ---------- the index: each post is a row (see .row in site.css) ---------- */
+.prose { max-width: 1000px; margin-inline: auto; padding-bottom: var(--section); font-size: 1.25rem; line-height: 1.6; }
+.prose > * { max-width: 34em; margin: 0 0 1.2em; }
+.prose h2, .prose h3 { margin: 1.8em 0 0.5em; }
+.prose h2 { font-size: 2.25rem; }
+.prose h3 { font-size: 1.5rem; }
 
-.entry {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr) 40px;
-}
+/* photos run the full width of the column, past the text */
+.prose p:has(img:only-child), .prose figure { max-width: none; margin: 2.4em 0; }
+.prose img { width: 100%; }
+.prose .portrait { float: right; width: min(42%, 420px); margin: 0.4em 0 1.5em 2em; }
+@media (max-width: 760px) { .prose .portrait { float: none; width: 100%; margin: 0 0 2em; } }
 
-.entry .row__name {
-  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
-}
+.prose blockquote { margin: 2em 0; font: 800 clamp(1.75rem, 3.4vw, 2.75rem)/1.1 var(--sans); letter-spacing: -0.03em; }
+.prose blockquote p { margin: 0; }
+.prose hr { border: 0; border-top: 6px solid var(--ink); margin: 3em 0; }
+.prose code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.875em; }
+.prose ul, .prose ol { padding-left: 1.25em; }
 
-.entry__blurb {
-  color: var(--body);
-  transition: color 0.35s;
-}
-
-.entry:hover .entry__blurb,
-.entry:focus-visible .entry__blurb {
-  color: var(--on-dark-muted);
-}
-
-@media (max-width: 760px) {
-  .entry {
-    grid-template-columns: minmax(0, 1fr) 32px;
-  }
-}
-
-/* ---------- a post ---------- */
-
-.prose {
-  max-width: 680px;
-  margin-inline: auto;
-  padding-top: 24px;
-  padding-bottom: var(--section);
-  font-size: 1.125rem;
-  line-height: 1.7;
-  color: #2b2a27;
-}
-
-.prose > * {
-  margin: 0 0 1.25em;
-}
-
-.prose h2,
-.prose h3 {
-  margin-top: 2em;
-  margin-bottom: 0.5em;
-  color: var(--ink);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-
-.prose h2 {
-  font-size: 1.75rem;
-}
-
-.prose h3 {
-  font-size: 1.375rem;
-}
-
-.prose a {
-  text-underline-offset: 4px;
-}
-
-.prose a:hover {
-  text-decoration-thickness: 2px;
-}
-
-/* a photo on its own line runs wider than the text */
-.prose p:has(> img:only-child),
-.prose figure {
-  margin: 2.5em 0;
-}
-
-.prose img {
-  width: 100%;
-  height: auto;
-  background: var(--frame);
-}
-
-@media (min-width: 1000px) {
-  .prose p:has(> img:only-child),
-  .prose figure {
-    margin-inline: -120px;
-  }
-}
-
-.prose figcaption {
-  padding-top: 12px;
-  font-family: var(--mono);
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-
-/* a pull quote: big, between two rules */
-.prose blockquote {
-  margin: 2.5em 0;
-  padding: 24px 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.prose blockquote p {
-  margin: 0;
-}
-
-.prose hr {
-  border: 0;
-  border-top: 1px solid var(--hair);
-  margin: 3em 0;
-}
-
-.prose code {
-  font-family: var(--mono);
-  font-size: 0.875em;
-  background: var(--paper);
-  padding: 2px 6px;
-}
-
-.prose ul,
-.prose ol {
-  padding-left: 1.25em;
-}
-
-/* ---------- older / all / newer ---------- */
-
-.post-nav {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0;
-  border-top: 1px solid var(--ink);
-  padding-bottom: var(--section);
-}
-
-.post-nav__link {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 24px 0;
-  text-decoration: none;
-  transition: background 0.35s, color 0.35s, padding 0.35s;
-}
-
-.post-nav__link:hover {
-  background: var(--ink);
-  color: var(--bg);
-  padding-inline: 20px;
-}
-
-.post-nav__link:hover .label {
-  color: var(--on-dark-muted);
-}
-
-.post-nav__title {
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.post-nav__all {
-  justify-content: center;
-}
+.post-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 24px; padding-bottom: var(--section); }
+.post-nav__link { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; border-top: 6px solid var(--ink); text-decoration: none; }
+.post-nav__title { font: 800 1.375rem/1.15 var(--sans); letter-spacing: -0.02em; }
+.post-nav__link:hover .post-nav__title, .post-nav__link:hover .small { text-decoration: underline; }

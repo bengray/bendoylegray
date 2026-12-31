@@ -1,23 +1,26 @@
 <footer class="foot">
-  <div class="wrap foot__inner">
-    <div class="foot__top">
-      {#- each letter is its own span so it can hop on hover -#}
-      <a class="wave" href="mailto:{{ site.email }}" aria-label="Say hi: email {{ site.email }}"><span>S</span><span>a</span><span>y</span> <span>h</span><span>i</span><span>.</span></a>
-      <div class="foot__links">
-        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-        <a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram @ben.atlarge</a>
+  <div class="wrap">
+    {%- if navKey != "work" and navKey != "web" %}
+    <p class="foot__big"><a href="/work#book">Tell me who I’m meeting</a></p>
+    {%- endif %}
+    <div class="foot__cols">
+      <p>
+        Ben Doyle Gray Photography<br />
+        Warrenville, Illinois<br />
+        DuPage County
+      </p>
+      <p>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a><br />
+        <a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram, @ben.atlarge</a><br />
         <a href="{{ site.substack }}">Serial Pessimist, on Substack</a>
-      </div>
+      </p>
+      <nav aria-label="Footer">
+        <a href="/">Photographs</a><br />
+        <a href="/work">Work with me</a><br />
+        <a href="/about">About</a><br />
+        <a href="/blog/">Blog</a>
+      </nav>
+      <p>&copy; <span id="current-year"></span> Ben Doyle Gray</p>
     </div>
-    <nav class="foot__nav" aria-label="Footer">
-      <a href="/">Photographs</a>
-      <a href="/about">About</a>
-      <a href="/work">Work with me</a>
-      <a href="/blog/">Blog</a>
-    </nav>
-    <p class="foot__base">
-      <span>&copy; <span id="current-year"></span> Ben Doyle Gray Photography</span>
-      <span>Warrenville, Illinois &middot; DuPage County</span>
-    </p>
   </div>
 </footer>

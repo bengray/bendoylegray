@@ -21,28 +21,28 @@ LAYOUT
     work.njk                    Work with me: sessions,    -> /work
                                 prices, booking
     thanks.njk                  after the inquiry form     -> /thanks
+    404.njk                     page not found
     blog/index.njk              the blog index             -> /blog/
     blog/posts/*.md             the posts                  -> /blog/<slug>/
     blog/feed.njk               Atom feed                  -> /blog/feed.xml
     sitemap.njk                 sitemap.xml, posts added on their own
 
-    _data/photos.json           the front page photos: the exhibit
-                                strip, in order
+    _data/photos.json           the photos, and the order they run in
+                                on the front page
     _data/site.json             name, URL, email, Instagram, Substack
     _data/walkup.json           the next walk-up date
     _includes/layouts/base.njk  <head>, top bar, footer: every built page
     _includes/layouts/post.njk  a blog post
-    _includes/partials/         the top bar, the footer (shot.njk is
-                                retired)
+    _includes/partials/         the top bar, the footer, and
+                                spread.njk (rows of photos)
     assets/css/site.css         front page, Work with me, blog: colours,
-                                type, the strip, rows, everything
-    assets/css/blog.css         blog index and posts only
+                                type, photo rows, everything
+    assets/css/blog.css         About, blog index and posts
     assets/css/styles.css       older pages only
     assets/css/proofs.css,
       home.css, js/proofs.js    retired
     assets/js/main.js           footer year (and the old wordmark)
-    assets/js/exhibit.js        front page: filters, Exhibit/Index
-                                switch, the strip's arrows
+    assets/js/exhibit.js        retired
     assets/js/work.js           Work with me: walk-up box, form choice
     assets/js/vendor/           third-party (fslightbox)
     photos/                     the photographs
@@ -55,8 +55,7 @@ LAYOUT
 
 CHANGING THINGS
 ---------------
-Colours, fonts, spacing,      -> :root at the top of src/assets/css/site.css
-strip height
+Colours, fonts, spacing      -> :root at the top of src/assets/css/site.css
 Copy, prices                  -> src/work.njk or src/index.njk directly
 Links in the bar and footer   -> src/_includes/partials/
 Email, Instagram, Substack    -> src/_data/site.json
@@ -80,26 +79,28 @@ on src/thanks.njk after sending. The form can't send from localhost.
 
 FRONT PAGE PHOTOS
 -----------------
-All in src/_data/photos.json, under "exhibit". Drop the file in
-src/photos/ first. The order in the list is the order in the strip
-(and in the Index view), so put the strongest frame first.
+All in src/_data/photos.json. To add one:
 
-Each photo:
-  "file"      the file name in src/photos/
-  "width"     its size in pixels; the strip uses these to size the
-  "height"      frame before the photo loads. To find them on a Mac:
-                sips -g pixelWidth -g pixelHeight src/photos/x.jpg
-  "category"  one of the keys in "categories": dog, cat, street
-  "title"     the caption
-  "alt"       what's in the photo, for screen readers
+1. Drop the file in src/photos/.
+2. Describe it under "exhibit":
+     "file"      the file name
+     "width"     its size in pixels. To find them on a Mac:
+     "height"      sips -g pixelWidth -g pixelHeight src/photos/x.jpg
+     "category"  dog or cat
+     "title"     the bold start of the caption
+     "note"      the rest of the caption (optional)
+     "alt"       what's in the photo, for screen readers
+3. Put its file name in a row, under "opening" (the black section),
+   "dogs" or "cats". Each [ ... ] is one row, one to three photos. They
+   come out the same height, whole, whatever their shapes.
 
-"categories" makes the filter buttons above the strip. Add one (say
-"horse": { "label": "Horses", "one": "Horse" }) and a button appears.
-A category with no photos still gets a button, so only add it once
-there's something in it.
+The big photo at the very top is set by "lead" in src/index.njk.
 
-The strip shows photos 560px tall on a desktop, so anything under
-about 1200px on its long side will look soft on a sharp screen.
+Nothing is cropped and nothing is printed on top of a photo. Files
+under about 1200px look soft on their own; put those three to a row.
+
+The build makes smaller copies of every photo for phones (that is
+@11ty/eleventy-img). The full-size file opens when you click.
 
 WRITING A POST
 --------------
@@ -130,9 +131,8 @@ it WITH the trailing slash.
 
 SEO NOTES
 ---------
-og-image.png is a STOPGAP rendered in a substitute font. Open
-tools/og-card-template.html, screenshot the card at exactly 1200x630
-with the real typefaces, and save it over src/og-image.png.
+og-image.png is the card people see when the site is shared. Its
+source is tools/og-card-template.html, screenshotted at 1200x630.
 
 Update the lastmod dates in src/sitemap.njk when pages change
 (posts take care of themselves).
