@@ -16,12 +16,10 @@ At the top, between the two `---` lines, give it a `title` and a one-line `descr
 
 A photo on a line of its own runs the full width of the post:
 
-![A husky with blue eyes](/photos/skye-v2.jpg)
-
 For a caption, use a figure:
 
 <figure>
-  <img src="/photos/attention.jpg" alt="A dog looking off camera, attentive" />
+  <img src="/photos/attention.jpg" alt="A dog looking off camera, attentive" sizes="(max-width: 900px) 100vw, 68vw"/>
   <figcaption>&#9656; 4 &middot; Attention</figcaption>
 </figure>
 
@@ -29,4 +27,4 @@ For a caption, use a figure:
 
 ---
 
-Everything else is plain Markdown: *italics*, **bold**, [links](https://serialpessimist.com), lists.
+Everything else is plain Markdown: _italics_, **bold**, [links](https://serialpessimist.com), lists.
