@@ -1,6 +1,14 @@
 {
   "exhibit": [
     {
+      "file": "3U3A5472.jpg",
+      "width": 3728,
+      "height": 3656,
+      "category": "dog",
+      "title": "Smile",
+      "alt": "A small dog with a cheerful smile"
+    },
+    {
       "file": "rocky_smile.jpg",
       "width": 2029,
       "height": 1623,
@@ -31,6 +39,22 @@
       "category": "dog",
       "title": "Profile",
       "alt": "A photograph of a black dog in profile"
+    },
+    {
+      "file": "skye_cosmo_1.jpg",
+      "width": 1833,
+      "height": 2656,
+      "category": "dog",
+      "title": "Sideways glance",
+      "alt": "A photograph of a dog looking sideways at the camera"
+    },
+    {
+      "file": "skye_cosmo_2.jpg",
+      "width": 500,
+      "height": 200,
+      "category": "dog",
+      "title": "Embrace",
+      "alt": "A photograph of two dogs being embraced by their owner"
     },
     {
       "file": "IMG_6185.jpg",
@@ -211,58 +235,23 @@
       "alt": "A tan dog with big ears and a chain collar, looking straight at the camera"
     }
   ],
-  "opening": [
-    [
-      "paw_bw_edit.jpg"
-    ],
-    [
-      "rocky_bw_edit.jpg",
-      "rocky_smile.jpg"
-    ]
-  ],
+  "opening": [["paw_bw_edit.jpg"], ["rocky_bw_edit.jpg", "rocky_smile.jpg"]],
   "dogs": [
     [
-      "leash.jpg",
-      "good-girl.jpg"
-    ],
-    [
+      "skye_cosmo_1.jpg",
+      "Skye-looking-up.jpg",
+      "skye_cosmo_2.jpg",
+      "Cosmo.jpg",
       "IMG_6185.jpg"
     ],
-    [
-      "Skye-looking-up.jpg",
-      "terrier.jpg",
-      "Hazy9.jpg"
-    ],
-    [
-      "attention.jpg",
-      "skye-v2.jpg"
-    ],
-    [
-      "georgie.jpg",
-      "bruiser.jpg"
-    ],
-    [
-      "chihuahua-resize.jpg",
-      "Cosmo.jpg"
-    ]
+    ["terrier.jpg", "Hazy9.jpg", "3U3A5472.jpg", "chihuahua-resize.jpg"],
+    ["attention.jpg", "leash.jpg"],
+    ["georgie.jpg", "bruiser.jpg", "good-girl.jpg"]
   ],
   "cats": [
-    [
-      "3U3A3727.jpg"
-    ],
-    [
-      "3U3A6904.jpg",
-      "3U3A7336.jpg",
-      "kahlua.jpg"
-    ],
-    [
-      "two-slits.jpg",
-      "Derby.jpg"
-    ],
-    [
-      "blue-eyes-1-web.jpg",
-      "loki.jpg",
-      "aphie.jpg"
-    ]
+    ["3U3A3727.jpg"],
+    ["3U3A6904.jpg", "3U3A7336.jpg", "kahlua.jpg"],
+    ["two-slits.jpg", "Derby.jpg"],
+    ["blue-eyes-1-web.jpg", "loki.jpg", "aphie.jpg"]
   ]
 }
